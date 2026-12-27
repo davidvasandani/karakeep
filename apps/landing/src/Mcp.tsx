@@ -371,7 +371,7 @@ function McpClosingCta() {
     <section className="px-4 pb-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <h2 className="font-display text-3xl font-bold tracking-tight text-neutral-900 sm:text-[44px] sm:leading-[1.15]">
-          Put your bookmarks <Highlight>to work</Highlight>
+          Ask your bookmarks <Highlight>directly</Highlight>
         </h2>
         <p className="mt-4 text-lg leading-[1.6] text-neutral-600">
           Free to try in the cloud, or{" "}

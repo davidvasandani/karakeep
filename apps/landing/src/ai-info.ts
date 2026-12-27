@@ -1,3 +1,4 @@
+import { COMPARISONS } from "./compare-data";
 import {
   APP_STORE_LINK,
   BASE_URL,
@@ -280,6 +281,22 @@ export const INFO_SECTIONS: InfoSection[] = [
         label: "Export",
         text: "Karakeep JSON or a browser-compatible HTML bookmarks file, at any time.",
       },
+    ],
+  },
+  {
+    id: "comparisons",
+    title: "Comparisons",
+    items: [
+      {
+        label: "Compare Karakeep",
+        text: "Side-by-side comparisons against popular bookmark managers and read-it-later apps, including migration steps.",
+        href: `${BASE_URL}/compare/`,
+      },
+      ...COMPARISONS.map((item) => ({
+        label: item.h1,
+        text: item.hubTagline,
+        href: `${BASE_URL}/compare/${item.slug}/`,
+      })),
     ],
   },
   {

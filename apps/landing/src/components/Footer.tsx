@@ -1,3 +1,4 @@
+import { COMPARISONS } from "../compare-data";
 import { DOCS_LINK, GITHUB_LINK, TWITTER_LINK } from "../constants";
 import Logo from "/icons/karakeep-full.svg?url";
 
@@ -11,6 +12,14 @@ const footerLinks = {
     { label: "Try Demo", href: "https://try.karakeep.com" },
     { label: "Karakeep Cloud", href: "https://cloud.karakeep.com" },
     { label: "Cloud Status Page", href: "https://status.karakeep.dev" },
+  ],
+  Compare: [
+    { label: "All comparisons", href: "/compare/", internal: true },
+    ...COMPARISONS.map((item) => ({
+      label: `vs. ${item.name}`,
+      href: `/compare/${item.slug}/`,
+      internal: true,
+    })),
   ],
   Resources: [
     { label: "Help Center", href: `${DOCS_LINK}/help` },
@@ -38,7 +47,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-neutral-200 bg-white px-4 py-12">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <img src={Logo} alt="Karakeep" className="w-32" loading="lazy" />

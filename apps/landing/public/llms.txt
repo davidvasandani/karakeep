@@ -49,7 +49,7 @@ Connect Karakeep to Claude, Cursor, Codex, and other MCP clients.
 
 - **Remote (Karakeep Cloud):** `https://cloud.karakeep.com/mcp`, over streamable HTTP. Sign in with OAuth, no API key needed. In Claude, connect Karakeep from the connectors directory: <https://claude.ai/plugins/id/plugin_017rxRut82e2eEGvANx6Cqbk?via=directory>.
 - **Remote (self-hosted):** `https://<YOUR_SERVER_ADDR>/mcp`, when the server has `MCP_SERVER_ENABLED=true`. Off by default.
-- **Local:** run `npx @karakeep/mcp` with an API key.
+- **Local:** run `npx @karakeep/mcp` with `KARAKEEP_API_ADDR` and `KARAKEEP_API_KEY`.
 
 - [MCP server overview and setup (Markdown)](https://karakeep.com/mcp.md)
 - [MCP server overview and setup (HTML)](https://karakeep.com/mcp/)
@@ -108,6 +108,19 @@ Use the managed Karakeep service without running your own server.
 - [Karakeep Cloud](https://cloud.karakeep.com)
 - [Pricing (Markdown)](https://karakeep.com/pricing.md)
 - [Pricing (HTML)](https://karakeep.com/pricing)
+
+## Comparisons
+
+Side-by-side comparisons of Karakeep against other bookmark managers and read-it-later apps, including migration guides.
+
+- [Compare Karakeep](https://karakeep.com/compare/)
+- [Karakeep vs. Browser Bookmarks](https://karakeep.com/compare/browser-bookmarks/)
+- [Karakeep vs. Raindrop.io](https://karakeep.com/compare/raindrop/)
+- [Karakeep vs. Pocket](https://karakeep.com/compare/pocket/)
+- [Karakeep vs. Omnivore](https://karakeep.com/compare/omnivore/)
+- [Karakeep vs. Readwise Reader](https://karakeep.com/compare/readwise-reader/)
+- [Karakeep vs. mymind](https://karakeep.com/compare/mymind/)
+- [Karakeep vs. Instapaper](https://karakeep.com/compare/instapaper/)
 
 ## Apps and extensions
 

@@ -1,0 +1,88 @@
+---
+import { ArrowUpRight } from "lucide-react";
+
+import type { ComparisonMigration } from "../compare-data";
+import { DOCS_LINK } from "../constants";
+
+interface Props {
+  migration: ComparisonMigration;
+}
+
+const { migration } = Astro.props;
+---
+
+<section aria-labelledby="migration-heading" class="mt-16">
+  <div class="rounded-2xl border border-neutral-200 bg-neutral-50/70 p-6 sm:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
+        MIGRATION
+      </span>
+      <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-neutral-700 ring-1 ring-neutral-200">
+        {migration.formatLabel}
+      </span>
+    </div>
+
+    <h2
+      id="migration-heading"
+      class="font-display mt-3 scroll-mt-24 text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-[28px]"
+    >
+      {migration.title}
+    </h2>
+    <p class="mt-2.5 text-[15px] leading-relaxed text-neutral-600">
+      {migration.intro}
+    </p>
+
+    <ol class="mt-6 space-y-3.5">
+      {
+        migration.steps.map((step, index) => (
+          <li class="flex items-start gap-3.5 text-sm leading-relaxed text-neutral-800">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-xs font-bold text-white">
+              {index + 1}
+            </span>
+            <span class="pt-0.5">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-5 text-sm text-neutral-600">
+      <strong class="font-semibold text-neutral-900">
+        What transfers:
+      </strong>{" "}
+      {migration.preserves}
+    </p>
+
+    {
+      migration.note && (
+        <p class="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950">
+          {migration.note}
+        </p>
+      )
+    }
+
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <a
+        href={`${DOCS_LINK}/help/import`}
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 underline decoration-yellow-400 decoration-2 underline-offset-[3px] hover:decoration-neutral-900"
+      >
+        Read the full import guide
+        <ArrowUpRight className="size-4" />
+      </a>
+      {
+        migration.secondaryLink && (
+          <a
+            href={migration.secondaryLink.href}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-900 underline decoration-yellow-400 decoration-2 underline-offset-[3px] hover:decoration-neutral-900"
+          >
+            {migration.secondaryLink.label}
+            <ArrowUpRight className="size-4" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

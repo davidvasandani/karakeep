@@ -19,7 +19,7 @@ export const MCP_HEADLINE = {
   highlight: "everything you save",
 };
 export const MCP_INTRO =
-  "Karakeep is an open source bookmark manager with an official MCP server. Connect Claude, Cursor, Codex, or any MCP client to search, read, and organize your saved articles, notes, PDFs, and images.";
+  "Karakeep is an open source bookmark manager with an official MCP server. Connect Claude, Cursor, Codex, or other compatible MCP clients to search, read, and organize your saved articles, notes, PDFs, and images.";
 
 export interface McpCapability {
   id: "search" | "read" | "save" | "organize";
@@ -43,7 +43,7 @@ export const MCP_CAPABILITIES: McpCapability[] = [
     id: "read",
     title: "Read what you saved",
     description:
-      "Your assistant reads the saved text of a page as clean Markdown, not just its title and link.",
+      "Your assistant reads the saved article text as Markdown, so it can answer from the saved content.",
     prompts: [
       "Summarize the last three articles in my Reading list.",
       "Compare what my saved posts tagged #postgres say about indexing.",
@@ -134,7 +134,7 @@ export const MCP_CLIENTS: McpClient[] = [
   {
     name: "Run it locally",
     description:
-      "For clients that only support local (stdio) servers, run @karakeep/mcp with npm or Docker and an API key. It works with Karakeep Cloud and self-hosted servers.",
+      "For clients that only support local (stdio) servers, run @karakeep/mcp with npm or Docker using your server URL (KARAKEEP_API_ADDR) and API key (KARAKEEP_API_KEY). It works with Karakeep Cloud and self-hosted servers.",
     link: {
       label: "Local setup guide",
       href: `${MCP_DOCS_LINK}#local-mcp-server`,
@@ -144,7 +144,7 @@ export const MCP_CLIENTS: McpClient[] = [
 
 export const MCP_SELF_HOSTED = {
   title: "Using your own server?",
-  text: `Set MCP_SERVER_ENABLED=true and make sure NEXTAUTH_URL is your public HTTPS address. Then use ${SELF_HOSTED_MCP_URL} in the steps above. The remote server needs a Karakeep version newer than v0.36.0. Searching by meaning needs an embedding model. The local server works with an API key.`,
+  text: `On self-hosted builds newer than v0.36.0, set MCP_SERVER_ENABLED=true with NEXTAUTH_URL pointing to your public HTTPS address, then use ${SELF_HOSTED_MCP_URL} in the steps above. Searching by meaning also requires an embedding model. If you prefer not to expose a remote endpoint, the local server works with your server URL and an API key.`,
   link: {
     label: "Self-hosting guide",
     href: `${MCP_DOCS_LINK}#enable-it-on-a-self-hosted-server`,
@@ -168,7 +168,7 @@ export const MCP_CONTROLS: McpControl[] = [
     id: "scopes",
     title: "Limited access",
     description:
-      "Apps can use your bookmarks, lists, tags, highlights, and assets. Never your account settings or API keys.",
+      "Apps can read and edit your bookmarks, lists, tags, and highlights, and read your saved assets, but can't change your account settings or API keys.",
   },
   {
     id: "revoke",
@@ -219,17 +219,17 @@ export const MCP_FAQS = [
   {
     question: "Does it work with a self-hosted Karakeep?",
     answer:
-      "Yes. Turn on the remote server with MCP_SERVER_ENABLED=true on versions newer than v0.36.0, or run @karakeep/mcp locally with an API key. The one-click connector in Claude's directory only works with Karakeep Cloud, so add your server as a custom connector instead.",
+      "Yes. Turn on the remote server with MCP_SERVER_ENABLED=true on builds newer than v0.36.0, or run @karakeep/mcp locally with your server URL and an API key. The one-click connector in Claude's directory only works with Karakeep Cloud, so add your server as a custom connector instead.",
   },
   {
     question: "What's the difference between the remote and local servers?",
     answer:
-      "The remote server is a URL you add to your client and sign in to, with nothing to install. The local server, @karakeep/mcp, runs on your machine with npm or Docker and uses an API key. Both offer the same kinds of tools.",
+      "The remote server is a URL you add to your client and sign in to, with nothing to install. The local server, @karakeep/mcp, runs on your machine with npm or Docker using your server URL and an API key. Both expose the same tools.",
   },
   {
     question: "What can an AI assistant see and change?",
     answer:
-      "A connected app can read, add, edit, and delete your bookmarks, lists, tags, and highlights, and open your saved files. It can't change your account settings or API keys. What it reads is sent to your AI assistant, so that provider's privacy policy applies.",
+      "A connected app can read, add, edit, and delete your bookmarks, lists, tags, and highlights, and read your saved assets. It can't change your account settings or API keys. What it reads is sent to your AI assistant, so that provider's privacy policy applies.",
   },
   {
     question: "How much does it cost?",
