@@ -1,0 +1,65 @@
+---
+import { Check, Info } from "lucide-react";
+
+interface Card {
+  title: string;
+  points: string[];
+}
+
+interface Props {
+  karakeep: Card;
+  competitor: Card;
+}
+
+const { karakeep, competitor } = Astro.props;
+---
+
+<section
+  id="which-fits-best"
+  aria-label="Which tool fits best"
+  class="mt-14 scroll-mt-24"
+>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div
+      class="overflow-hidden rounded-2xl border border-neutral-900/20 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+    >
+      <div class="h-[3px] bg-neutral-900"></div>
+      <div class="p-6">
+        <h2 class="font-display text-xl font-bold tracking-tight text-neutral-900">
+          {karakeep.title}
+        </h2>
+        <ul class="mt-4 space-y-3">
+          {
+            karakeep.points.map((point) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-700">
+                <Check className="mt-0.5 size-4 shrink-0 stroke-[2.5] text-neutral-900" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50/60"
+    >
+      <div class="h-[3px] bg-neutral-200"></div>
+      <div class="p-6">
+        <h2 class="font-display text-xl font-bold tracking-tight text-neutral-900">
+          {competitor.title}
+        </h2>
+        <ul class="mt-4 space-y-3">
+          {
+            competitor.points.map((point) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-700">
+                <Info className="mt-0.5 size-4 shrink-0 text-neutral-500" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

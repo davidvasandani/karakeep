@@ -1,0 +1,336 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import ComparisonTable from "../../components/compare/ComparisonTable.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import Examples from "../../components/compare/Examples.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "Rules and RSS feeds",
+    description: "Tag, file, and archive new saves automatically, and pull posts in from feeds.",
+    href: "#automation",
+  },
+  {
+    title: "Notes and screenshots",
+    description: "Save a plain note or an image next to your links and search the text in both.",
+    href: "#everything-in-one-place",
+  },
+  {
+    title: "Open source",
+    description: "Use Karakeep Cloud, or run the same app on your own server.",
+    href: "#cloud-and-ownership",
+  }
+];
+
+const toc = [
+  {
+    id: "at-a-glance",
+    label: "At a glance",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "automation",
+    label: "Rules and RSS feeds do the filing",
+  },
+  {
+    id: "everything-in-one-place",
+    label: "Notes and screenshots are searchable too",
+  },
+  {
+    id: "cloud-and-ownership",
+    label: "Open source, with a hosted option",
+  },
+  {
+    id: "migration-heading",
+    label: "Migration",
+  }
+];
+
+const table = [
+  {
+    feature: "What you can save",
+    karakeep: "Links, standalone notes, images, and PDFs.",
+    competitor: "Links, articles, images, videos, PDFs, and EPUBs. Notes attach to a bookmark.",
+  },
+  {
+    feature: "Automation",
+    karakeep: "Rules, RSS feed subscriptions, Smart Lists, and webhooks, all built in.",
+    competitor: "Manual collections and filters. Automation runs through IFTTT, Zapier, Make, or n8n.",
+  },
+  {
+    feature: "AI & search",
+    karakeep: "AI tagging and summaries, full-text and semantic search, and OCR for images.",
+    competitor: "On Pro: the Stella AI assistant (beta) and full-text search across pages, PDFs, EPUBs, and YouTube transcripts. No image OCR.",
+  },
+  {
+    feature: "Archiving",
+    karakeep: "Full-page archives, screenshots, a broken-link list, and capture of logged-in pages from the extension.",
+    competitor: "On Pro: permanent copies and a broken and duplicate link finder.",
+  },
+  {
+    feature: "Reading & highlights",
+    karakeep: "Reader view with saved progress, highlights, and offline reading on mobile.",
+    competitor: "Article preview with adjustable font and theme, and highlights. Notes on highlights need Pro.",
+  },
+  {
+    feature: "AI agents & API",
+    karakeep: "MCP server, CLI, webhooks, REST API, and TypeScript SDK.",
+    competitor: "REST API, official agent skills, and an MCP server on Pro.",
+  },
+  {
+    feature: "Platforms",
+    karakeep: "Web, iOS, Android, and Chrome, Firefox, and macOS Safari extensions. No desktop app.",
+    competitor: "Web, macOS and Windows desktop apps, iOS, Android, and Chrome, Firefox, Safari, and Edge extensions.",
+  },
+  {
+    feature: "Cloud pricing",
+    karakeep: "Pro is $4/month or $40/year for 50,000 bookmarks and 50GB. The Free plan holds 10 bookmarks.",
+    competitor: "Free plan with unlimited bookmarks and 100MB of uploads a month. Pro is $3/month or $28/year with 10GB a month.",
+  },
+  {
+    feature: "Export & backups",
+    karakeep: "JSON or HTML export anytime, plus scheduled backups.",
+    competitor: "HTML, CSV, and TXT export on every plan. Daily backups on Pro.",
+  },
+  {
+    feature: "Open source & self-hosting",
+    karakeep: "AGPL-3.0. Self-host for free with Docker, with optional local AI through Ollama.",
+    competitor: "The apps are open source. The backend is hosted by Raindrop only.",
+  }
+];
+
+const faqs = [
+  {
+    question: "How does Raindrop.io pricing compare to Karakeep Cloud?",
+    answer: "Raindrop Pro is $28/year and Karakeep Cloud Pro is $40/year, which includes 50GB of storage, AI tagging, rules, RSS feeds, standalone notes, and screenshot OCR. Raindrop also offers an unlimited free plan, while Karakeep Cloud's Free plan holds 10 bookmarks to try it out and self-hosting is free.",
+  },
+  {
+    question: "What does Karakeep do that Raindrop.io doesn't?",
+    answer: "It does the filing for you. Rules tag, list, and archive new saves as they arrive, and RSS feeds bring posts in on their own. It also keeps plain notes, reads the text in screenshots, and is open source, so you can host it yourself.",
+  },
+  {
+    question: "What does Raindrop.io do better than Karakeep?",
+    answer: "It has a generous free plan, a lower Pro price, desktop apps for macOS and Windows, and more ways to browse visually, including a moodboard view and custom collection icons.",
+  },
+  {
+    question: "Do I have to self-host Karakeep?",
+    answer: "No. Karakeep Cloud is the hosted version, with nothing to install. Self-hosting is there if you want it.",
+  },
+  {
+    question: "Can I import my Raindrop.io bookmarks into Karakeep?",
+    answer: "Yes. Export your library as HTML from Settings → Backups in Raindrop, then upload it in Karakeep under Settings → Import / export → Browser bookmarks (HTML). Tags and collections come across.",
+  }
+];
+---
+
+<ComparePage
+  slug="raindrop"
+  title="Karakeep vs. Raindrop.io: Raindrop.io Alternative"
+  description="An honest comparison of Karakeep and Raindrop.io: pricing, free plans, automation, search, archiving, self-hosting, and how to import your Raindrop bookmarks."
+  subtitle="Two bookmark managers with a lot in common. The difference is what happens after you save."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Raindrop.io and Karakeep overlap a lot. Both save links from the web,
+      mobile, or browser extensions, keep permanent copies of pages, and search
+      inside what you saved. Raindrop has an unlimited free plan and Pro at
+      $28/year; Karakeep Cloud is $40/year.
+    </p>
+    <p>
+      The main difference is what happens after you save. Karakeep automates
+      filing with rules, pulls new posts in from RSS feeds, stores standalone
+      notes, runs OCR on screenshots, and lets you self-host the same
+      open-source app.
+    </p>
+    <p>
+      If you prefer organizing links into collections by hand, Raindrop covers
+      the basics well. If you want your library to organize itself and hold more
+      than URLs, Karakeep goes further.
+    </p>
+  </Fragment>
+
+  <ComparisonTable competitor="Raindrop.io" rows={table} />
+
+  <Sources
+    items={[
+      {
+        label: "Raindrop.io pricing",
+        href: "https://raindrop.io/pro/buy",
+      },
+      {
+        label: "Raindrop.io limits",
+        href: "https://help.raindrop.io/limitations",
+      },
+      {
+        label: "Raindrop.io search",
+        href: "https://help.raindrop.io/using-search",
+      },
+      {
+        label: "Raindrop.io export",
+        href: "https://help.raindrop.io/export",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "When Karakeep fits better",
+      points: [
+        "You want new saves tagged, filed, and archived by rules instead of by hand.",
+        "You follow RSS feeds and want new posts to land next to your bookmarks.",
+        "Your library includes plain notes and screenshots you need to search.",
+        "You want to self-host, or to keep AI tagging on your own hardware.",
+      ]
+    }}
+    competitor={{
+      title: "When Raindrop.io fits better",
+      points: [
+        "You want a free plan with unlimited bookmarks. Karakeep Cloud's Free plan stops at 10.",
+        "Raindrop Pro at $28/year covers what you need.",
+        "You use a macOS or Windows desktop app every day. Karakeep doesn't have one.",
+        "Visual collections, custom icons, and the moodboard view are how you browse.",
+        "You want a duplicate finder built in.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="Where Karakeep differs from Raindrop.io">
+    <DeepDive id="automation" title="Rules and RSS feeds do the filing">
+      <p>
+        In Raindrop.io you save a link, pick a collection, and add tags, with
+        help from its AI assistant on Pro. Anything more automatic goes through
+        an outside service such as IFTTT or Zapier.
+      </p>
+
+      <p>
+        Karakeep has this built in. A rule runs when a bookmark arrives and can
+        tag it, add it to a list, or download a full-page archive, based on its
+        URL, title, tags, type, or source. RSS feeds bring new posts from blogs,
+        subreddits, or YouTube channels into the same library, where the same
+        rules apply.
+      </p>
+
+      <p>
+        You can also save any search as a Smart List that updates as bookmarks
+        arrive.
+      </p>
+
+      <Examples
+        rule={{
+          title: "Route dev links and feeds",
+          subtitle: "GitHub repos and RSS posts land in your queue.",
+          trigger: "A bookmark is added",
+          conditions: [
+            {
+              icon: "link",
+              label: "URL contains",
+              value: "github.com",
+            },
+            {
+              combinator: "OR",
+              icon: "rss",
+              label: "Bookmark source is",
+              value: "RSS",
+            }
+          ],
+          actions: [
+            {
+              icon: "tag",
+              label: "Add tag",
+              value: "dev",
+            },
+            {
+              icon: "list",
+              label: "Add to list",
+              value: "To Read",
+            },
+            {
+              icon: "archive",
+              label: "Download full-page archive",
+            }
+          ],
+        }}
+        queries={{
+          title: "Example Smart Lists",
+          items: [
+            {
+              query: "source:rss age:<7d -is:archived",
+              description: "Unarchived RSS saves from the last 7 days",
+            },
+            {
+              query: "is:fav and (list:reading or #work)",
+              description: "Favourites in Reading or tagged #work",
+            },
+            {
+              query: "has:notes -has:highlights",
+              description: "Saves with notes but no highlights yet",
+            },
+            {
+              query: "is:broken",
+              description: "Links that failed to load",
+            }
+          ],
+        }}
+      />
+    </DeepDive>
+
+    <DeepDive id="everything-in-one-place" title="Notes and screenshots are searchable too">
+      <p>
+        Raindrop is built around bookmarks and uploaded files. A note belongs to
+        a bookmark, and text inside an image isn't searchable.
+      </p>
+
+      <p>
+        In Karakeep a note can stand on its own, so a code snippet or a
+        half-formed idea sits in the same feed as your links. Screenshots and
+        photos go through OCR, which means a search for a phrase can turn up an
+        article, a note, and an image together.
+      </p>
+
+      <Media
+        src="/demos/fts-search.gif"
+        alt="Screen recording of Karakeep instant full-text search matching phrases inside saved article content as you type"
+        caption={"Typing \"peace memorial\" or \"chashu\" matches text inside saved pages."}
+        width={1020}
+        height={646}
+      />
+    </DeepDive>
+
+    <DeepDive id="cloud-and-ownership" title="Open source, with a hosted option">
+      <p>
+        Raindrop publishes the source of its apps, but the service behind them
+        runs only on Raindrop's servers.
+      </p>
+
+      <p>
+        Karakeep Cloud gives you the hosted version with nothing to maintain,
+        backed by an open-source app. You can export your library or move to
+        your own server later, and a self-hosted install can use a local model
+        through Ollama so tagging never leaves your machine.
+      </p>
+    </DeepDive>
+  </DeepDives>
+
+  <MigrationSection
+    title="How to move from Raindrop.io to Karakeep"
+    intro="Raindrop exports on every plan, and Karakeep imports its HTML file directly."
+    formatLabel="Raindrop HTML export"
+    steps={[
+      "In Raindrop.io, open Settings → Backups, create a new backup, and download it as HTML. To move one collection, open it and choose Export → HTML.",
+      "In Karakeep, open Settings → Import / export and choose Browser bookmarks (HTML).",
+      "Upload the .html file. Karakeep imports your bookmarks and creates lists from your collections.",
+    ]}
+    preserves="URLs, titles, save dates, tags, and collection paths. Highlights and uploaded files aren't part of the HTML file."
+  />
+</ComparePage>

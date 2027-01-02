@@ -1,0 +1,23 @@
+---
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<section
+  aria-labelledby="deep-dives-heading"
+  class="mt-20 border-t border-neutral-200 pt-14"
+>
+  <h2
+    id="deep-dives-heading"
+    class="font-display text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl"
+  >
+    {heading}
+  </h2>
+
+  <div class="mt-10 divide-y divide-neutral-200">
+    <slot />
+  </div>
+</section>

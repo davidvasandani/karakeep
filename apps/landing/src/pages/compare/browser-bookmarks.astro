@@ -1,0 +1,330 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDiveLink from "../../components/compare/DeepDiveLink.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import Examples from "../../components/compare/Examples.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import MiniTable from "../../components/compare/MiniTable.astro";
+
+const highlights = [
+  {
+    title: "Search inside every save",
+    description: "Find a saved page by the words in it, even when you have forgotten the title.",
+    href: "#instant-search",
+  },
+  {
+    title: "Keep pages after links break",
+    description: "Karakeep stores a copy of the page, so it stays readable when the site moves or shuts down.",
+    href: "#archives-and-reader",
+  },
+  {
+    title: "One library in every browser",
+    description: "Chrome at work, Firefox at home, and Safari on your phone all open the same bookmarks.",
+    href: "#cross-browser-sync",
+  }
+];
+
+const toc = [
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "instant-search",
+    label: "1. Search the content of what you saved",
+  },
+  {
+    id: "archives-and-reader",
+    label: "2. Keep your saves readable when links rot",
+  },
+  {
+    id: "more-than-urls",
+    label: "3. Save notes, screenshots, and PDFs next to links",
+  },
+  {
+    id: "cross-browser-sync",
+    label: "4. Stop splitting bookmarks across Chrome, Firefox, and Safari",
+  },
+  {
+    id: "automation-and-ownership",
+    label: "5. Let tagging and filing happen on their own",
+  },
+  {
+    id: "migration-heading",
+    label: "Migration",
+  }
+];
+
+const faqs = [
+  {
+    question: "Can I import bookmarks from Chrome, Firefox, Safari, or Edge?",
+    answer: "Yes. Export an HTML bookmarks file from your browser and upload it in Karakeep under Settings → Import / export → Browser bookmarks (HTML). Folders become lists.",
+  },
+  {
+    question: "Can Karakeep stay synced with my browser's built-in bookmarks?",
+    answer: "Yes, through floccus. It is a separate browser extension that syncs a bookmark folder with Karakeep using your server URL and an API key.",
+  },
+  {
+    question: "Do I have to give up my bookmarks bar?",
+    answer: "No. Plenty of people keep daily shortcuts in the browser and use Karakeep for everything else. floccus can sync a folder between the two if you want them connected.",
+  },
+  {
+    question: "What does Karakeep cost?",
+    answer: "Self-hosting is free, since Karakeep is open source. Karakeep Cloud has a Free plan that holds 10 bookmarks so you can try it, and Pro is $4/month or $40/year.",
+  }
+];
+---
+
+<ComparePage
+  slug="browser-bookmarks"
+  title={"Karakeep vs. Browser Bookmarks: Chrome & Firefox Alternative"}
+  description="Outgrowing Chrome, Firefox, Safari, or Edge bookmarks? See what changes with Karakeep: search inside saved pages, archived copies, and one library across browsers."
+  subtitle="Browser bookmarks are the right home for the sites you open every day. Here is what changes when you move the rest of your saves into Karakeep."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Everyone starts with browser bookmarks. Hitting Ctrl+D takes half a
+      second, it is already built into Chrome, Firefox, Safari, and Edge, and
+      for pinning your daily shortcuts on the bookmarks bar nothing beats it.
+    </p>
+    <p>
+      The cracks show once bookmarks turn into a reading list or a research
+      archive. You can't search inside the pages, links die without warning, and
+      the library splits the day you start using a second browser. Those are the
+      problems Karakeep is built for.
+    </p>
+    <p>
+      If a few dozen shortcuts are all you keep, stay with your browser. You
+      don't need another app.
+    </p>
+  </Fragment>
+
+  <FitCards
+    karakeep={{
+      title: "When Karakeep fits better",
+      points: [
+        "You use more than one browser, or want the same bookmarks on your phone.",
+        "You look for saved pages by what they said, not by their title.",
+        "You save things you would hate to lose when the site goes away.",
+        "You keep notes, screenshots, and PDFs on the same topics as your links.",
+        "Your folders are a mess and you would rather not sort them by hand.",
+      ]
+    }}
+    competitor={{
+      title: "When browser bookmarks are enough",
+      points: [
+        "You keep a few dozen shortcuts and open most of them daily.",
+        "Every device you use runs the same browser.",
+        "You don't want another account, app, or extension.",
+        "You never need the page itself, only the way back to it.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="What changes when you move to Karakeep">
+    <DeepDive id="instant-search" title="1. Search the content of what you saved">
+      <p>
+        Every bookmark folder eventually runs into the same wall: you remember
+        reading a great paragraph about a topic three months ago, you type a
+        word from that paragraph into the address bar, and nothing shows up
+        because the page title was something vague.
+      </p>
+
+      <p>
+        Browser bookmark search looks at titles, URLs, and, in Firefox, tags you
+        typed by hand. Karakeep indexes the full text of saved pages, notes, and
+        PDFs, and reads the text in screenshots. Results filter as you type.
+      </p>
+
+      <Examples
+        queries={{
+          title: "Searches browser bookmarks can't run",
+          items: [
+            {
+              query: "chashu #recipes",
+              description: "A word inside the page, combined with a tag",
+            },
+            {
+              query: "age:<30d -is:archived",
+              description: "Unarchived saves from the last month",
+            },
+            {
+              query: "is:broken",
+              description: "Links that failed to load",
+            },
+            {
+              query: "has:notes or has:highlights",
+              description: "Saves you annotated or highlighted",
+            }
+          ],
+        }}
+      />
+
+      <Media
+        src="/demos/fts-search.gif"
+        alt="Screen recording of Karakeep instant full-text search matching peace memorial inside a saved Mount Fuji article and chashu inside a saved miso ramen recipe"
+        caption={"Searching \"peace memorial\" finds a saved Mount Fuji guide from its article body, and \"chashu\" finds a saved ramen recipe."}
+        width={1020}
+        height={646}
+      />
+    </DeepDive>
+
+    <DeepDive id="archives-and-reader" title="2. Keep your saves readable when links rot">
+      <p>
+        A browser bookmark is only a pointer. When a blog shuts down, a
+        documentation URL changes, or a paywall goes up, the bookmark turns into
+        a 404. Safari's Reading List can keep offline copies, but it is separate
+        from your bookmarks and only works in Safari.
+      </p>
+
+      <p>
+        Karakeep saves the content itself. It can keep a full-page archive and a
+        screenshot of each link, and the browser extension can capture pages you
+        are logged in to. Saved articles open in a reader view, and a Broken
+        links page lists the ones whose source has gone.
+      </p>
+
+      <Media
+        src="/demos/reader-archive.gif"
+        alt="Screen recording opening a saved Mount Fuji travel article in Karakeep reader view, showing preserved photos, article text, tags, and lists"
+        caption="Opening a bookmark shows the saved article text and photos next to its tags and lists."
+        width={1020}
+        height={646}
+      />
+    </DeepDive>
+
+    <DeepDive id="more-than-urls" title="3. Save notes, screenshots, and PDFs next to links">
+      <p>
+        Research is rarely just URLs. You copy a paragraph of notes, screenshot
+        a chart, download a PDF, and bookmark three blog posts on the same
+        topic. Browser bookmarks only hold the URLs, so the rest ends up in a
+        notes app, a downloads folder, and your camera roll.
+      </p>
+
+      <p>
+        Karakeep keeps all of them in one feed, and one search box covers
+        everything.
+      </p>
+
+      <Media
+        src="/demos/library-dashboard.webp"
+        alt="Karakeep dashboard showing illustrated bookmarks, tags, nested lists, Smart Lists, and quick-save note composer"
+        caption="Links, notes, screenshots, and PDFs in the same library."
+        width={1200}
+        height={760}
+      />
+    </DeepDive>
+
+    <DeepDive id="cross-browser-sync" title="4. Stop splitting bookmarks across Chrome, Firefox, and Safari">
+      <p>
+        Built-in sync works well when every device runs the same browser. Once
+        you use Chrome at work, Firefox on a personal laptop, and Safari on an
+        iPhone, your bookmarks split into separate silos.
+      </p>
+
+      <p>
+        Karakeep is one library behind its own web app, browser extensions, and
+        mobile apps. If you still want some links on the bookmarks bar, floccus
+        can keep a browser folder in two-way sync with Karakeep.
+      </p>
+
+      <MiniTable
+        competitorColumn="Built-in browser sync"
+        rows={[
+          {
+            feature: "Chrome, Firefox, and Safari together",
+            karakeep: "Extensions for Chrome, Firefox, and macOS Safari share one library",
+            competitor: "Separate per vendor: Chrome Sync, Firefox Sync, iCloud",
+          },
+          {
+            feature: "iOS and Android",
+            karakeep: "Apps with share-sheet saving and offline reading",
+            competitor: "Tied to each vendor's mobile browser",
+          },
+          {
+            feature: "Bookmarks bar",
+            karakeep: "Optional two-way folder sync through floccus",
+            competitor: "Built in",
+          }
+        ]}
+      />
+    </DeepDive>
+
+    <DeepDive id="automation-and-ownership" title="5. Let tagging and filing happen on their own">
+      <p>
+        Most bookmark folders turn into an unsorted pile because filing every
+        link by hand is too much work. Karakeep tags and summarizes new saves
+        with AI. Rules can file a link the moment it arrives, and a Smart List
+        is a saved search that keeps itself up to date.
+      </p>
+
+      <p>
+        You can also connect your library to Claude, Cursor, or Codex over MCP,
+        export back to the same HTML format browsers import, and run on Karakeep
+        Cloud or host the open-source app yourself.
+      </p>
+
+      <Examples
+        rule={{
+          title: "Auto-file developer docs",
+          subtitle: "Reference links get tagged and archived on save.",
+          trigger: "A bookmark is added",
+          conditions: [
+            {
+              icon: "link",
+              label: "URL contains",
+              value: "docs.",
+            },
+            {
+              combinator: "OR",
+              icon: "link",
+              label: "URL contains",
+              value: "developer.mozilla.org",
+            }
+          ],
+          actions: [
+            {
+              icon: "tag",
+              label: "Add tag",
+              value: "docs",
+            },
+            {
+              icon: "list",
+              label: "Add to list",
+              value: "Reference",
+            },
+            {
+              icon: "archive",
+              label: "Download full-page archive",
+            }
+          ],
+        }}
+      />
+
+      <DeepDiveLink href="/mcp/" label="See how Karakeep's MCP server works" />
+    </DeepDive>
+  </DeepDives>
+
+  <MigrationSection
+    title="How to move browser bookmarks into Karakeep"
+    intro="Every major browser exports a standard HTML bookmarks file. Import it once in Settings, or keep a browser folder in sync with floccus."
+    formatLabel={"HTML bookmarks & floccus sync"}
+    steps={[
+      "In Chrome, open chrome://bookmarks, click the three-dot menu, and choose Export bookmarks. In Firefox, open Bookmarks → Manage bookmarks (Ctrl+Shift+O / Cmd+Shift+O), click Import and Backup, and choose Export Bookmarks to HTML. In Edge, open Favorites → More options → Export favorites. In Safari, choose File → Export Browsing Data to File, select Bookmarks, and unzip the download to get the HTML file.",
+      "In Karakeep, open Settings → Import / export and choose Browser bookmarks (HTML).",
+      "Upload the .html file. Karakeep imports your bookmarks, creates lists from your folders, and starts fetching each page.",
+    ]}
+    preserves="URLs, titles, save dates, tags, and folder paths, when the HTML export includes them."
+    note="Prefer ongoing sync with a browser folder? Install the floccus extension, choose Karakeep as the sync method, enter your server URL and an API key, and pick the folder."
+    secondaryLink={{
+      label: "Set up sync with floccus",
+      href: "https://floccus.org/",
+    }}
+  />
+</ComparePage>

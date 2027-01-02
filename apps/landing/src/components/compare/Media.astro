@@ -1,0 +1,26 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+---
+
+<figure class="mt-7 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-16px_rgba(15,23,42,0.08)]">
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+    class="block h-auto w-full bg-white"
+  />
+  <figcaption class="border-t border-neutral-200 bg-neutral-50/70 px-5 py-3 text-xs leading-relaxed text-neutral-600">
+    {caption}
+  </figcaption>
+</figure>

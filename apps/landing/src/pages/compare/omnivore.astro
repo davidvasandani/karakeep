@@ -1,0 +1,307 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import ComparisonTable from "../../components/compare/ComparisonTable.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import Examples from "../../components/compare/Examples.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import ReaderMockup from "../../components/compare/ReaderMockup.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "Import your Omnivore export",
+    description: "Upload the metadata files. Links, labels, save dates, and archived state come across.",
+    href: "#migration-heading",
+  },
+  {
+    title: "Rules, feeds, and saved searches",
+    description: "Rebuild your triage with a rule engine, RSS feeds, and Smart Lists.",
+    href: "#rules-and-rss",
+  },
+  {
+    title: "Hosted, or on your own server",
+    description: "Use Karakeep Cloud with no setup, or self-host the same app with Docker.",
+    href: "#cloud-and-docker",
+  }
+];
+
+const toc = [
+  {
+    id: "migration-heading",
+    label: "Migration",
+  },
+  {
+    id: "at-a-glance",
+    label: "At a glance",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "rules-and-rss",
+    label: "Rules, Smart Lists, and RSS feeds",
+  },
+  {
+    id: "reading-and-search",
+    label: "Reading, notes, and getting highlights into Obsidian",
+  },
+  {
+    id: "cloud-and-docker",
+    label: "Managed Cloud or self-hosted with Docker",
+  }
+];
+
+const table = [
+  {
+    feature: "Status",
+    karakeep: "Actively developed, with a hosted service.",
+    competitor: "Hosted service closed in November 2024. The open-source project is still maintained for self-hosting.",
+  },
+  {
+    feature: "Rules, feeds & triage",
+    karakeep: "Rule engine, RSS feeds, Smart Lists, and a search query language.",
+    competitor: "Rules, RSS feeds, labels, a search query language, and a newsletter inbox.",
+  },
+  {
+    feature: "Reading",
+    karakeep: "Reader view with highlights and notes, and offline reading on mobile. No text-to-speech.",
+    competitor: "Reader view with highlights and notes, PDFs, and text-to-speech on iOS.",
+  },
+  {
+    feature: "What you can save",
+    karakeep: "Links, standalone notes, images, and PDFs.",
+    competitor: "Articles, newsletters, RSS items, and PDFs.",
+  },
+  {
+    feature: "Search & archiving",
+    karakeep: "Full-text and semantic search, OCR for images, full-page archives, and screenshots.",
+    competitor: "Full-text search over the saved article text.",
+  },
+  {
+    feature: "Integrations",
+    karakeep: "MCP server, CLI, webhooks, REST API, and a community Obsidian plugin.",
+    competitor: "GraphQL API, webhooks, and Obsidian and Logseq plugins.",
+  },
+  {
+    feature: "What transfers on import",
+    karakeep: "Links, titles, labels, save dates, and archived state. Rules, feeds, and highlights don't.",
+    competitor: "Needs the metadata files from an export made before the hosted service closed.",
+  },
+  {
+    feature: "Hosting",
+    karakeep: "Karakeep Cloud at $4/month or $40/year, or free self-hosting with Docker. AGPL-3.0.",
+    competitor: "Self-hosting only, with Docker. Open source.",
+  }
+];
+
+const faqs = [
+  {
+    question: "Can I use Karakeep without self-hosting?",
+    answer: "Yes. Karakeep Cloud is hosted for you at $4/month or $40/year, after a Free plan that holds 10 bookmarks.",
+  },
+  {
+    question: "Can I import my Omnivore export into Karakeep?",
+    answer: "Yes. Open Settings → Import / export → Omnivore (.json) and upload the metadata_*.json files from your export, one at a time or merged into one file.",
+  },
+  {
+    question: "Do my Omnivore highlights, rules, and feeds transfer?",
+    answer: "No. The import brings in links, titles, labels, save dates, and archived state. You add feeds and rules again in Karakeep, and highlights start fresh.",
+  },
+  {
+    question: "Does Karakeep have a newsletter inbox like Omnivore?",
+    answer: "No. Karakeep subscribes to RSS feeds, and many newsletters publish one, but it has no email address to forward newsletters to.",
+  }
+];
+---
+
+<ComparePage
+  slug="omnivore"
+  title={"Karakeep vs. Omnivore: Omnivore Alternative & JSON Importer"}
+  description="Omnivore's hosted app closed in November 2024. Here is how to import your Omnivore export into Karakeep, what transfers, and how rules and RSS feeds compare."
+  subtitle="Omnivore's hosted app closed in November 2024. Here is how to import your export into Karakeep and rebuild the rules and feeds you relied on."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Omnivore's team joined ElevenLabs in October 2024, and the hosted app at
+      omnivore.app closed that November. The open-source project is still
+      maintained, but only as something you host yourself.
+    </p>
+    <p>
+      Karakeep imports the metadata files from your Omnivore export: links,
+      titles, labels, save dates, and archived state. Rules, feed subscriptions,
+      and highlights don't transfer, so you set those up again.
+    </p>
+    <p>
+      What Karakeep offers in return is a hosted service with the same kind of
+      workflow: rules, RSS feeds, and saved searches.
+    </p>
+  </Fragment>
+
+  <MigrationSection
+    title="How to import your Omnivore export into Karakeep"
+    intro="If you downloaded your Omnivore export before the hosted app closed, Karakeep imports its metadata files."
+    formatLabel="Omnivore JSON importer"
+    steps={[
+      "Unzip your Omnivore export and find the metadata_*.json files.",
+      "Import the files one at a time, or merge them first with jq: jq -r '.[]' metadata_*.json | jq -s > omnivore.json.",
+      "In Karakeep, open Settings → Import / export, choose Omnivore (.json), and upload the file.",
+    ]}
+    preserves="URLs, titles, labels, save dates, and archived state. Rules, RSS subscriptions, and highlights don't transfer."
+    note="The hosted Omnivore app closed in November 2024. You need an export made before then."
+  />
+
+  <ComparisonTable competitor="Omnivore" rows={table} />
+
+  <Sources
+    items={[
+      {
+        label: "ElevenLabs: Omnivore joins ElevenLabs",
+        href: "https://elevenlabs.io/blog/omnivore-joins-elevenlabs",
+      },
+      {
+        label: "Omnivore on GitHub",
+        href: "https://github.com/omnivore-app/omnivore",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "Why Karakeep suits former Omnivore users",
+      points: [
+        "You want a hosted service again, not a server to look after.",
+        "Your workflow ran on rules, feeds, and saved searches.",
+        "You kept your export and want your links and labels back.",
+        "You also save notes, images, and links you won't read end to end.",
+      ]
+    }}
+    competitor={{
+      title: "What to know before you switch",
+      points: [
+        "You need the metadata files from an export made before the hosted app closed in November 2024.",
+        "Rules, feed subscriptions, and highlights don't transfer.",
+        "Karakeep has no newsletter inbox. Self-hosted Omnivore still does, and so does Readwise Reader.",
+        "Karakeep has no text-to-speech.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="Rebuilding an Omnivore workflow in Karakeep">
+    <DeepDive id="rules-and-rss" title="Rules, Smart Lists, and RSS feeds">
+      <p>
+        People who stayed with Omnivore usually did so for its query language,
+        labels, feeds, and rules. Most read-it-later apps don't have an
+        equivalent.
+      </p>
+
+      <p>
+        Karakeep does. RSS feeds bring posts in and skip duplicates. Rules use
+        AND/OR conditions to tag, file, or archive whatever arrives. A Smart
+        List is a saved search, and the query language filters by feed, source,
+        age, tags, highlights, and more.
+      </p>
+
+      <Examples
+        rule={{
+          title: "Triage feeds and essays",
+          subtitle: "Long-form posts get tagged and archived automatically.",
+          trigger: "A bookmark is added",
+          conditions: [
+            {
+              icon: "rss",
+              label: "Bookmark source is",
+              value: "RSS",
+            },
+            {
+              combinator: "OR",
+              icon: "link",
+              label: "URL contains",
+              value: "substack.com",
+            }
+          ],
+          actions: [
+            {
+              icon: "tag",
+              label: "Add tag",
+              value: "longform",
+            },
+            {
+              icon: "list",
+              label: "Add to list",
+              value: "Reading Queue",
+            },
+            {
+              icon: "archive",
+              label: "Download full-page archive",
+            }
+          ],
+        }}
+        queries={{
+          title: "Example Smart Lists",
+          items: [
+            {
+              query: "source:rss -is:archived",
+              description: "Unarchived articles from RSS feeds",
+            },
+            {
+              query: "feed:Hackernews age:<7d",
+              description: "Items from one feed in the past week",
+            },
+            {
+              query: "has:highlights -is:archived",
+              description: "Unarchived articles you have highlighted",
+            },
+            {
+              query: "-is:tagged and -is:inlist",
+              description: "Saves you haven't triaged yet",
+            }
+          ],
+        }}
+      />
+    </DeepDive>
+
+    <DeepDive id="reading-and-search" title="Reading, notes, and getting highlights into Obsidian">
+      <p>
+        The reader view puts the article next to its tags, lists, and your
+        notes, and the mobile apps work offline.
+      </p>
+
+      <p>
+        If you synced Omnivore into a notes app, a community plugin does the
+        same for Obsidian. There is no Logseq plugin. Webhooks and the REST API
+        are there if you would rather build your own sync.
+      </p>
+
+      <ReaderMockup
+        title="Designing Durable Local-First Sync Engines"
+        domain="inkandswitch.com · 12 min read"
+        readingProgress="Reading progress · 62%"
+        excerptBefore="When sync state lives alongside the document, offline edits become ordinary writes rather than special cases."
+        highlightText="Treat the local archive as the source of truth, and let background sync reconcile changes whenever the device reconnects."
+        excerptAfter="This architecture keeps reading, annotating, and searching instant on mobile and desktop alike."
+        tags={["#local-first","#architecture","#longform"]}
+        listName="Reading Queue"
+        note="Great breakdown of CRDT vs. log-based sync. Pull highlights into Obsidian research note."
+        caption="Reader view keeps your progress, highlights, tags, lists, and notes side by side."
+      />
+    </DeepDive>
+
+    <DeepDive id="cloud-and-docker" title="Managed Cloud or self-hosted with Docker">
+      <p>
+        Karakeep Cloud is a paid service ($4/month or $40/year), and
+        subscriptions directly fund ongoing hosting and development.
+      </p>
+
+      <p>
+        If you would rather host it yourself, Karakeep runs from a Docker
+        Compose file, with guides for Kubernetes, Unraid, and TrueNAS.
+      </p>
+    </DeepDive>
+  </DeepDives>
+</ComparePage>

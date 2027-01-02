@@ -1,0 +1,60 @@
+---
+import { Check } from "lucide-react";
+
+interface Props {
+  heading: string;
+  keptTitle: string;
+  keptPoints: string[];
+  addedTitle: string;
+  addedPoints: string[];
+}
+
+const { heading, keptTitle, keptPoints, addedTitle, addedPoints } = Astro.props;
+---
+
+<section
+  id="what-you-get"
+  aria-labelledby="replacement-highlights-heading"
+  class="mt-16 scroll-mt-24"
+>
+  <h2
+    id="replacement-highlights-heading"
+    class="font-display text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl"
+  >
+    {heading}
+  </h2>
+
+  <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="rounded-2xl border border-neutral-200 bg-neutral-50/70 p-6">
+      <h3 class="font-display text-lg font-bold tracking-tight text-neutral-900">
+        {keptTitle}
+      </h3>
+      <ul class="mt-4 space-y-3">
+        {keptPoints.map(
+          (point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-700">
+              <Check className="mt-0.5 size-4 shrink-0 stroke-[2.5] text-neutral-900" />
+              <span>{point}</span>
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
+
+    <div class="rounded-2xl border border-yellow-300/80 bg-yellow-50/40 p-6">
+      <h3 class="font-display text-lg font-bold tracking-tight text-neutral-900">
+        {addedTitle}
+      </h3>
+      <ul class="mt-4 space-y-3">
+        {addedPoints.map(
+          (point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-800">
+              <Check className="mt-0.5 size-4 shrink-0 stroke-[2.5] text-neutral-900" />
+              <span>{point}</span>
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { COMPARE_UPDATED } from "../../compare-data";
+
+interface Props {
+  items: { label: string; href: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs text-neutral-500">
+  <span>Sources, checked on {COMPARE_UPDATED}:</span>
+  {items.map((source) => (
+    <a
+      href={source.href}
+      target="_blank"
+      rel="noreferrer"
+      class="underline underline-offset-2 hover:text-neutral-900"
+    >
+      {source.label}
+    </a>
+  ))}
+</p>

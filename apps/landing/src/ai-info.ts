@@ -293,7 +293,7 @@ export const INFO_SECTIONS: InfoSection[] = [
         href: `${BASE_URL}/compare/`,
       },
       ...COMPARISONS.map((item) => ({
-        label: item.h1,
+        label: `Karakeep vs. ${item.name}`,
         text: item.hubTagline,
         href: `${BASE_URL}/compare/${item.slug}/`,
       })),

@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+{/* Paragraphs written directly inside a deep dive pick up the body text style. */}
+<div
+  id={id}
+  class="scroll-mt-24 py-12 first:pt-0 [&>p]:mt-4 [&>p]:text-[15.5px] [&>p]:leading-[1.75] [&>p]:text-neutral-700"
+>
+  <h3 class="font-display text-xl font-bold leading-snug tracking-[-0.015em] text-neutral-900 sm:text-2xl">
+    {title}
+  </h3>
+
+  <slot />
+</div>

@@ -1,0 +1,300 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import ComparisonTable from "../../components/compare/ComparisonTable.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import MiniTable from "../../components/compare/MiniTable.astro";
+import ReaderMockup from "../../components/compare/ReaderMockup.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "One plan",
+    description: "AI tagging, OCR, reader view, and page archives for $4/month.",
+    href: "#one-price",
+  },
+  {
+    title: "Lists and rules when you want them",
+    description: "Start with AI tags alone. Add lists, shared lists, and rules later.",
+    href: "#organization-and-search",
+  },
+  {
+    title: "Self-host with local AI",
+    description: "Karakeep is open source, and a self-hosted install can tag with a local model.",
+    href: "#cloud-and-ownership",
+  }
+];
+
+const toc = [
+  {
+    id: "at-a-glance",
+    label: "At a glance",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "organization-and-search",
+    label: "Structure when you want it",
+  },
+  {
+    id: "one-price",
+    label: "Pricing",
+  },
+  {
+    id: "reading",
+    label: "Reading what you saved",
+  },
+  {
+    id: "cloud-and-ownership",
+    label: "Self-hosting and local AI",
+  },
+  {
+    id: "migration-heading",
+    label: "Migration",
+  }
+];
+
+const table = [
+  {
+    feature: "Cloud pricing",
+    karakeep: "Pro is $4/month or $40/year for 50,000 bookmarks and 50GB. The Free plan holds 10 bookmarks.",
+    competitor: "The free Guest plan keeps your newest 100 cards open. Bookmarker is $4.99/month with no AI features. Student of Life is $7.99/month ($79/year) with AI tagging and OCR. Mastermind is $12.99/month ($129/year) and adds Reading Mode, AI summaries, and article backups.",
+  },
+  {
+    feature: "What you can save",
+    karakeep: "Links, notes, images, PDFs, and RSS feeds.",
+    competitor: "Links, notes, images, quotes, colors, products, and PDFs. Video uploads on Mastermind.",
+  },
+  {
+    feature: "AI & search",
+    karakeep: "AI tagging and summaries, full-text and semantic search, and OCR for images.",
+    competitor: "AI tagging, image OCR, and search by color or brand. AI summaries and the PDF analyzer are on Mastermind.",
+  },
+  {
+    feature: "Organizing",
+    karakeep: "Tags, nested lists, shared lists, Smart Lists, and rules.",
+    competitor: "No folders or collections by design. Smart Spaces group cards for you. No shared spaces.",
+  },
+  {
+    feature: "Reading & archiving",
+    karakeep: "Reader view with highlights and offline reading on mobile, full-page archives, and screenshots.",
+    competitor: "Reading Mode and article backups on Mastermind.",
+  },
+  {
+    feature: "AI agents & API",
+    karakeep: "MCP server, CLI, webhooks, REST API, and TypeScript SDK.",
+    competitor: "An API and MCP, both in beta.",
+  },
+  {
+    feature: "Platforms",
+    karakeep: "Web, iOS, Android, and Chrome, Firefox, and macOS Safari extensions. No desktop app.",
+    competitor: "Web, a macOS app, iOS, Android, and Chrome, Safari, and Edge extensions. No officially supported Firefox extension.",
+  },
+  {
+    feature: "Export",
+    karakeep: "JSON or HTML export from any browser, plus scheduled backups.",
+    competitor: "Export my mind downloads a CSV plus your image and PDF files. It needs desktop Chrome or Edge.",
+  },
+  {
+    feature: "Open source & self-hosting",
+    karakeep: "AGPL-3.0. Self-host for free with Docker, with optional local AI through Ollama.",
+    competitor: "Proprietary. No self-hosting.",
+  }
+];
+
+const faqs = [
+  {
+    question: "How does Karakeep Cloud pricing compare to mymind?",
+    answer: "Karakeep Cloud Pro is $4/month or $40/year. On mymind, AI tagging and OCR start at $7.99/month with Student of Life, and Reading Mode, AI summaries, and article backups need Mastermind at $12.99/month. mymind's free Guest plan is larger than Karakeep's: your newest 100 cards stay open, against 10 bookmarks.",
+  },
+  {
+    question: "What does mymind do that Karakeep doesn't?",
+    answer: "It formats products, books, and other card types on its own, searches by color, resurfaces old saves, and has a native macOS app. Karakeep puts its effort into search, lists, and rules instead.",
+  },
+  {
+    question: "Can I import my mymind cards into Karakeep?",
+    answer: "Links and notes, yes. Export from mymind, then upload cards.csv in Karakeep under Settings → Import / export → mymind (.csv). Images and PDFs need to be uploaded separately.",
+  },
+  {
+    question: "Can Karakeep's AI run on my own machine?",
+    answer: "If you self-host, yes. Karakeep can use a local model through Ollama for tagging and summaries. On Karakeep Cloud, AI works without any setup.",
+  }
+];
+---
+
+<ComparePage
+  slug="mymind"
+  title="Karakeep vs. mymind: mymind Alternative"
+  description="mymind and Karakeep both tag what you save with AI. Compare organization, pricing, reading, export, and self-hosting, and see how to import your mymind cards."
+  subtitle="Both are visual libraries that tag things for you. mymind goes without folders on purpose. Karakeep lets you add structure when you want it."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      mymind and Karakeep start from the same idea: save links, notes, and
+      images into one visual space and let AI tag them, so you can find them
+      later without filing anything. mymind does it with more polish. It
+      recognizes products, books, and colors, and it has no folders by design.
+    </p>
+    <p>
+      Karakeep differs in three ways. Lists, shared lists, and rules are there
+      when you want structure. Reader view, AI summaries, and page archives are
+      part of its $4/month plan, where mymind keeps them for its $12.99/month
+      tier. And it is open source, so you can host it yourself.
+    </p>
+    <p>
+      If a private, folder-free moodboard is what you are after, mymind is the
+      better fit.
+    </p>
+  </Fragment>
+
+  <ComparisonTable competitor="mymind" rows={table} />
+
+  <Sources
+    items={[
+      {
+        label: "mymind pricing",
+        href: "https://mymind.com/pricing",
+      },
+      {
+        label: "mymind: supported browsers",
+        href: "https://mymind.helpscoutdocs.com/article/71-what-browsers-does-mymind-support",
+      },
+      {
+        label: "mymind: export",
+        href: "https://mymind.helpscoutdocs.com/article/18-can-i-export",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "When Karakeep fits better",
+      points: [
+        "You want lists, shared lists, or rules on top of AI tagging.",
+        "You use Firefox.",
+        "You want reader view, summaries, and page archives without paying for the top tier.",
+        "You want to self-host, or to keep AI tagging on your own hardware.",
+      ]
+    }}
+    competitor={{
+      title: "When mymind fits better",
+      points: [
+        "You browse visually, by color, and like being shown old saves at random.",
+        "You want a private space with no folders and no sharing.",
+        "You save products and books and like how mymind formats them.",
+        "You want a native macOS app.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="Where Karakeep differs from mymind">
+    <DeepDive id="organization-and-search" title="Structure when you want it">
+      <p>
+        mymind leaves out folders, collections, and shared spaces on purpose.
+        That is freeing for a moodboard. It gets in the way when you want a trip
+        list shared with a partner, or a reading queue kept apart from
+        everything else.
+      </p>
+
+      <p>
+        Karakeep works the same way on day one: drop something in and AI tags
+        it. Later you can add nested lists, share a list with someone, or write
+        a rule that files new saves for you.
+      </p>
+
+      <Media
+        src="/demos/library-dashboard.webp"
+        alt="Karakeep masonry library showing illustrated cards, AI tags, nested lists, Smart Lists, and quick-save note composer"
+        caption="A visual library with AI tags, plus lists when you want them."
+        width={1200}
+        height={760}
+      />
+    </DeepDive>
+
+    <DeepDive id="one-price" title="Pricing">
+      <p>
+        mymind's free Guest plan keeps your newest 100 cards open. Its paid
+        plans add features in steps: Bookmarker has no AI features, Student of
+        Life adds AI tagging and OCR, and Mastermind adds Reading Mode, AI
+        summaries, and article backups.
+      </p>
+
+      <p>
+        Karakeep Cloud has one paid plan. Its free plan is smaller than
+        mymind's, at 10 bookmarks, and is there to let you try the app.
+      </p>
+
+      <MiniTable
+        competitorColumn="mymind"
+        rows={[
+          {
+            feature: "AI tagging and image OCR",
+            karakeep: "$4/month ($40/year)",
+            competitor: "$7.99/month ($79/year) on Student of Life",
+          },
+          {
+            feature: "Reader view, AI summaries, and archiving",
+            karakeep: "Same plan",
+            competitor: "$12.99/month ($129/year) on Mastermind",
+          },
+          {
+            feature: "Free option",
+            karakeep: "Free plan that holds 10 bookmarks, or free self-hosting",
+            competitor: "Guest plan with your newest 100 cards open",
+          }
+        ]}
+      />
+    </DeepDive>
+
+    <DeepDive id="reading" title="Reading what you saved">
+      <p>
+        Saved articles open in a reader view that remembers your place and keeps
+        your highlights and notes next to the text. Karakeep can also keep a
+        full-page archive of the original.
+      </p>
+
+      <ReaderMockup
+        title="The Art of Risograph Printing and Spot Color"
+        domain="stencil.wiki · 7 min read"
+        readingProgress="Reading progress · 45%"
+        excerptBefore="Unlike CMYK offset printing, risograph machines lay down one soy-based spot ink drum at a time."
+        highlightText="Slight misregistration between fluorescent pink and federal blue layers gives risograph posters their unmistakable depth."
+        excerptAfter="Keep archived copies and colour notes right next to the saved source so design references never disappear."
+        tags={["#printmaking","#graphic-design","#color"]}
+        listName="Design Inspiration"
+        note="Reference palette for Q2 landing illustrations. Check soy ink overlays."
+        caption="Reader view with highlights, tags, lists, and notes side by side."
+      />
+    </DeepDive>
+
+    <DeepDive id="cloud-and-ownership" title="Self-hosting and local AI">
+      <p>
+        mymind is a hosted, closed-source service. Karakeep Cloud is hosted too,
+        but the app behind it is open source. If you host it yourself, you can
+        point it at a local model through Ollama, and tagging and summaries then
+        run on your own hardware.
+      </p>
+    </DeepDive>
+  </DeepDives>
+
+  <MigrationSection
+    title="How to move from mymind to Karakeep"
+    intro="Karakeep imports the cards.csv file from a mymind export, which holds your links, notes, and tags."
+    formatLabel="mymind CSV importer"
+    steps={[
+      "In mymind, on desktop Chrome or Edge, open your Account page from the cog icon and click Export my mind. The download includes cards.csv.",
+      "In Karakeep, open Settings → Import / export and choose mymind (.csv).",
+      "Upload cards.csv.",
+    ]}
+    preserves="Links, standalone notes, titles, tags, and creation dates. Cards with a URL import as links."
+    note="mymind exports images and PDFs as separate files. The CSV import doesn't pick those up, so upload the ones you want to keep."
+  />
+</ComparePage>

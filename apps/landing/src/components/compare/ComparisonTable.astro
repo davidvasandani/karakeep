@@ -1,0 +1,92 @@
+---
+interface Row {
+  feature: string;
+  karakeep: string;
+  competitor: string;
+}
+
+interface Props {
+  competitor: string;
+  rows: Row[];
+}
+
+const { competitor, rows } = Astro.props;
+---
+
+<section
+  id="at-a-glance"
+  aria-labelledby="comparison-table-heading"
+  class="mt-16 scroll-mt-24"
+>
+  <h2
+    id="comparison-table-heading"
+    class="font-display text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl"
+  >
+    At a glance
+  </h2>
+
+  <div
+    class="mt-6 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+  >
+    <table class="block w-full border-collapse text-left md:table">
+      <thead class="sr-only md:not-sr-only md:table-header-group">
+        <tr class="border-b border-neutral-200 bg-neutral-50">
+          <th
+            scope="col"
+            class="w-[24%] px-5 py-4 text-xs font-bold uppercase tracking-[0.1em] text-neutral-500"
+          >
+            Feature
+          </th>
+          <th
+            scope="col"
+            class="w-[38%] bg-yellow-50/70 px-5 py-4 text-sm font-bold text-neutral-900"
+          >
+            Karakeep
+          </th>
+          <th
+            scope="col"
+            class="w-[38%] px-5 py-4 text-sm font-bold text-neutral-900"
+          >
+            {competitor}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="block divide-y divide-neutral-200 md:table-row-group">
+        {rows.map((row) => (
+          <tr class="block p-4 md:table-row md:p-0">
+            <th
+              scope="row"
+              class="block pb-3 text-sm font-semibold text-neutral-900 md:table-cell md:w-[24%] md:px-5 md:py-4 md:align-top"
+            >
+              {row.feature}
+            </th>
+            <td class="block rounded-xl bg-yellow-50/60 p-3.5 text-sm leading-relaxed text-neutral-800 md:table-cell md:w-[38%] md:rounded-none md:bg-yellow-50/35 md:px-5 md:py-4 md:align-top">
+              <span class="mb-1 block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-600 md:hidden">
+                Karakeep
+              </span>
+              {row.karakeep.startsWith("MCP server") ? (
+                <>
+                  <a
+                    href="/mcp/"
+                    class="font-medium text-neutral-900 underline decoration-yellow-400 decoration-2 underline-offset-[2px] hover:decoration-neutral-900"
+                  >
+                    MCP server
+                  </a>
+                  {row.karakeep.slice("MCP server".length)}
+                </>
+              ) : (
+                row.karakeep
+              )}
+            </td>
+            <td class="mt-2.5 block rounded-xl bg-neutral-50 p-3.5 text-sm leading-relaxed text-neutral-700 md:mt-0 md:table-cell md:w-[38%] md:rounded-none md:bg-white md:px-5 md:py-4 md:align-top">
+              <span class="mb-1 block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 md:hidden">
+                {competitor}
+              </span>
+              {row.competitor}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

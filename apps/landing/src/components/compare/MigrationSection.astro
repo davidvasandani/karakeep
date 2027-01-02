@@ -1,14 +1,19 @@
 ---
 import { ArrowUpRight } from "lucide-react";
 
-import type { ComparisonMigration } from "../compare-data";
-import { DOCS_LINK } from "../constants";
+import { DOCS_LINK } from "../../constants";
 
 interface Props {
-  migration: ComparisonMigration;
+  title: string;
+  intro: string;
+  formatLabel: string;
+  steps: string[];
+  preserves: string;
+  note?: string;
+  secondaryLink?: { label: string; href: string };
 }
 
-const { migration } = Astro.props;
+const migration = Astro.props;
 ---
 
 <section aria-labelledby="migration-heading" class="mt-16">

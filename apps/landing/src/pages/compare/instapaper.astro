@@ -1,0 +1,326 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import ComparisonTable from "../../components/compare/ComparisonTable.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import Examples from "../../components/compare/Examples.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import MiniTable from "../../components/compare/MiniTable.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "More than articles",
+    description: "Notes, screenshots, and bookmarks you won't read end to end live next to your reading list.",
+    href: "#beyond-an-article-queue",
+  },
+  {
+    title: "Tags and filing without folders",
+    description: "AI tags new saves, and rules and RSS feeds keep the queue filled and sorted.",
+    href: "#automation",
+  },
+  {
+    title: "Search and copies included",
+    description: "Full-text search and archived copies are part of the $4/month plan.",
+    href: "#pricing-and-features",
+  }
+];
+
+const toc = [
+  {
+    id: "at-a-glance",
+    label: "At a glance",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "beyond-an-article-queue",
+    label: "A reader view inside a bigger library",
+  },
+  {
+    id: "automation",
+    label: "Tags and filing without folders",
+  },
+  {
+    id: "pricing-and-features",
+    label: "Pricing",
+  },
+  {
+    id: "migration-heading",
+    label: "Migration",
+  }
+];
+
+const table = [
+  {
+    feature: "Cloud pricing",
+    karakeep: "Pro is $4/month or $40/year for 50,000 bookmarks and 50GB. The Free plan holds 10 bookmarks.",
+    competitor: "Free plan with unlimited articles. Premium is $5.99/month or $59.99/year and adds full-text search, permanent copies, and unlimited highlights and notes.",
+  },
+  {
+    feature: "What you can save",
+    karakeep: "Articles, links, standalone notes, images, PDFs, and RSS feeds.",
+    competitor: "Articles, web pages, and videos. PDFs and file uploads on Premium.",
+  },
+  {
+    feature: "Reading",
+    karakeep: "Reader view with saved progress, highlights, and offline reading on mobile. No text-to-speech.",
+    competitor: "Minimal reader with offline reading, speed reading, and text-to-speech. Kindle digests and AI voices are on Premium. The free plan allows 5 highlights a month.",
+  },
+  {
+    feature: "Search & archiving",
+    karakeep: "Full-text and semantic search, OCR for images, full-page archives, and screenshots.",
+    competitor: "On Premium: full-text search and permanent copies of article text.",
+  },
+  {
+    feature: "Organizing",
+    karakeep: "AI tagging, rules, RSS feeds, Smart Lists, and shared lists.",
+    competitor: "Folders and tags you apply yourself, plus AI summaries.",
+  },
+  {
+    feature: "AI agents & API",
+    karakeep: "MCP server, CLI, webhooks, REST API, and TypeScript SDK.",
+    competitor: "REST API, and an MCP server on Premium.",
+  },
+  {
+    feature: "Platforms",
+    karakeep: "Web, iOS, Android, and Chrome, Firefox, and macOS Safari extensions.",
+    competitor: "Web, a macOS app, iOS, Android, and Chrome, Firefox, and Safari extensions. Also sends to Kindle and Kobo.",
+  },
+  {
+    feature: "Export",
+    karakeep: "JSON or HTML export anytime, plus scheduled backups.",
+    competitor: "CSV export on every plan.",
+  },
+  {
+    feature: "Open source & self-hosting",
+    karakeep: "AGPL-3.0. Self-host for free with Docker, with optional local AI through Ollama.",
+    competitor: "Proprietary. No self-hosting.",
+  }
+];
+
+const faqs = [
+  {
+    question: "How does Karakeep Cloud pricing compare to Instapaper Premium?",
+    answer: "Instapaper's free plan saves unlimited articles. Premium, which adds full-text search, permanent copies, and unlimited highlights, is $5.99/month or $59.99/year. Karakeep Cloud's Free plan holds 10 bookmarks, and Pro is $4/month or $40/year. Self-hosting Karakeep is free.",
+  },
+  {
+    question: "Can I import my Instapaper articles into Karakeep?",
+    answer: "Yes. Export a CSV from Instapaper's settings, which is free on every account, and upload it in Karakeep under Settings → Import / export → Instapaper (.csv).",
+  },
+  {
+    question: "Does Karakeep have a reader view and offline reading like Instapaper?",
+    answer: "Yes, both, along with highlights. It doesn't have Kindle digests, speed reading, or text-to-speech.",
+  },
+  {
+    question: "Do my Instapaper highlights transfer?",
+    answer: "No. The import brings in your articles with their titles, tags, folders, archive status, and save dates.",
+  }
+];
+---
+
+<ComparePage
+  slug="instapaper"
+  title="Karakeep vs. Instapaper: Instapaper Alternative"
+  description="Instapaper is a quiet article queue. Karakeep is a library with a reader view inside. Compare reading, search, pricing, and how to import your Instapaper articles."
+  subtitle="Instapaper is a quiet place to read articles. Karakeep is a library for everything you save, with a reader view inside."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Instapaper does one thing well: it strips an article down to clean text so
+      you can read it later. Its free plan saves unlimited articles, and it can
+      send a digest to your Kindle, read articles aloud, and speed-read them.
+    </p>
+    <p>
+      Karakeep has a similar reader view, with highlights and offline reading on
+      mobile, inside a broader library. It also keeps notes, screenshots, and
+      bookmarks you never plan to read end to end, tags them with AI, and
+      searches all of it. Full-text search and archived copies need Instapaper
+      Premium ($5.99/month). In Karakeep they are part of the $4/month plan.
+    </p>
+    <p>
+      If all you want is an article queue, Instapaper's free plan is hard to
+      argue with.
+    </p>
+  </Fragment>
+
+  <ComparisonTable competitor="Instapaper" rows={table} />
+
+  <Sources
+    items={[
+      {
+        label: "Instapaper Premium",
+        href: "https://www.instapaper.com/premium",
+      },
+      {
+        label: "Instapaper: export",
+        href: "https://www.instapaper.com/docs/account/export-and-download",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "When Karakeep fits better",
+      points: [
+        "You save notes, screenshots, and reference links as well as articles.",
+        "You want saves tagged and filed for you.",
+        "You want search inside articles and archived copies for less than Instapaper Premium.",
+        "You want to self-host.",
+      ]
+    }}
+    competitor={{
+      title: "When Instapaper fits better",
+      points: [
+        "You want a free, unlimited queue for articles and nothing else.",
+        "You listen to saved articles.",
+        "You read on a Kindle, or use speed reading.",
+        "You want a reader with as few settings as possible.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="Where Karakeep differs from Instapaper">
+    <DeepDive id="beyond-an-article-queue" title="A reader view inside a bigger library">
+      <p>
+        Instapaper is built for one job, and a note to yourself, a screenshot,
+        or a link you only want to keep doesn't have a natural place in it.
+      </p>
+
+      <p>
+        Karakeep keeps that reading experience. Articles open in a clean reader
+        view that remembers your place, and the mobile apps work offline. Notes,
+        screenshots, PDFs, and regular links live in the same searchable
+        library.
+      </p>
+
+      <Media
+        src="/screenshots/reader-view.webp"
+        alt="Karakeep distraction-free reader view showing a saved article with reading progress indicator and green highlight"
+        caption="Reader view with saved progress and highlights."
+        width={1950}
+        height={1422}
+      />
+    </DeepDive>
+
+    <DeepDive id="automation" title="Tags and filing without folders">
+      <p>
+        In Instapaper you move articles into folders and tag them yourself.
+        Karakeep tags and summarizes each save with AI, and a rule can add it to
+        a list or archive it as it arrives. RSS feeds can fill the queue for
+        you.
+      </p>
+
+      <Examples
+        rule={{
+          title: "Build a weekend reading list",
+          subtitle: "Essays and feeds get queued and preserved automatically.",
+          trigger: "A bookmark is added",
+          conditions: [
+            {
+              icon: "link",
+              label: "URL contains",
+              value: "paulgraham.com",
+            },
+            {
+              combinator: "OR",
+              icon: "rss",
+              label: "Bookmark source is",
+              value: "RSS",
+            }
+          ],
+          actions: [
+            {
+              icon: "tag",
+              label: "Add tag",
+              value: "essays",
+            },
+            {
+              icon: "list",
+              label: "Add to list",
+              value: "Weekend Reading",
+            },
+            {
+              icon: "archive",
+              label: "Download full-page archive",
+            }
+          ],
+        }}
+        queries={{
+          title: "Example Smart Lists",
+          items: [
+            {
+              query: "is:link -is:archived age:<7d",
+              description: "Unarchived links from the last 7 days",
+            },
+            {
+              query: "has:highlights",
+              description: "Every article you highlighted",
+            },
+            {
+              query: "is:fav and (#essays or list:reading)",
+              description: "Favourite essays and reading-list saves",
+            },
+            {
+              query: "is:text",
+              description: "All standalone notes",
+            }
+          ],
+        }}
+      />
+    </DeepDive>
+
+    <DeepDive id="pricing-and-features" title="Pricing">
+      <p>
+        Instapaper's free plan is the better deal if you only save articles. The
+        comparison changes once you want search inside articles or permanent
+        copies, which need Premium.
+      </p>
+
+      <MiniTable
+        competitorColumn="Instapaper Premium"
+        rows={[
+          {
+            feature: "Price",
+            karakeep: "$4/month or $40/year",
+            competitor: "$5.99/month or $59.99/year",
+          },
+          {
+            feature: "Search",
+            karakeep: "Full-text and semantic search, and OCR for images",
+            competitor: "Full-text search",
+          },
+          {
+            feature: "Saved copies",
+            karakeep: "Full-page archives and screenshots",
+            competitor: "Permanent copies of article text",
+          },
+          {
+            feature: "Listening and Kindle",
+            karakeep: "Not available",
+            competitor: "AI voices, playlists, and Kindle digests",
+          }
+        ]}
+      />
+    </DeepDive>
+  </DeepDives>
+
+  <MigrationSection
+    title="How to move from Instapaper to Karakeep"
+    intro="Every Instapaper account, free ones included, can export a CSV, and Karakeep imports it."
+    formatLabel="Instapaper CSV importer"
+    steps={[
+      "Sign in to Instapaper on the web, open Settings, and in the Import section click Export .CSV to email. Instapaper emails you a link to the file.",
+      "In Karakeep, open Settings → Import / export and choose Instapaper (.csv).",
+      "Upload the CSV.",
+    ]}
+    preserves="URLs, titles, tags, folders, archive status, and save dates. Highlights on articles don't transfer."
+  />
+</ComparePage>

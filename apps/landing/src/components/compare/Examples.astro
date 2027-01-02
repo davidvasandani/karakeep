@@ -1,0 +1,64 @@
+---
+import type {
+  RuleActionItem,
+  RuleConditionItem,
+} from "../showcase/RuleCardMockup";
+import RuleCardMockup from "../showcase/RuleCardMockup";
+
+interface Props {
+  rule?: {
+    title: string;
+    subtitle: string;
+    trigger: string;
+    conditions: RuleConditionItem[];
+    actions: RuleActionItem[];
+  };
+  queries?: {
+    title: string;
+    items: { query: string; description: string }[];
+  };
+}
+
+const { rule, queries } = Astro.props;
+---
+
+<div
+  class:list={[
+    "mt-7 grid grid-cols-1 items-start gap-5",
+    rule && queries
+      ? "lg:grid-cols-2"
+      : "",
+  ]}
+>
+  {rule && (
+    <div class="flex items-center justify-center rounded-2xl border border-neutral-200/80 bg-[#eef2fb] p-5 sm:p-7">
+      <RuleCardMockup
+        title={rule.title}
+        subtitle={rule.subtitle}
+        trigger={rule.trigger}
+        conditions={rule.conditions}
+        actions={rule.actions}
+      />
+    </div>
+  )}
+
+  {queries && (
+    <div class="rounded-2xl border border-neutral-200 bg-neutral-900 p-5 text-neutral-100">
+      <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#fde047]">
+        {queries.title}
+      </p>
+      <ul class="mt-4 space-y-3.5">
+        {queries.items.map((item) => (
+          <li class="border-b border-neutral-800 pb-3 last:border-b-0 last:pb-0">
+            <code class="block font-mono text-[13px] text-white">
+              {item.query}
+            </code>
+            <span class="mt-1 block text-xs text-neutral-400">
+              {item.description}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>

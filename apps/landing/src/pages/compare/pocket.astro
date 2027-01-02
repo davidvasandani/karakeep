@@ -1,0 +1,228 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import ReplacementHighlights from "../../components/compare/ReplacementHighlights.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "Import your Pocket export",
+    description: "Upload the CSV from your export. Links, tags, archive status, and save dates come across.",
+    href: "#migration-heading",
+  },
+  {
+    title: "A familiar way to read",
+    description: "Reader view, highlights, and offline reading on iOS and Android.",
+    href: "#reading-experience",
+  },
+  {
+    title: "Harder to lose again",
+    description: "Karakeep is open source, with exports and backups, so your library doesn't depend on one company.",
+    href: "#cloud-and-ownership",
+  }
+];
+
+const toc = [
+  {
+    id: "migration-heading",
+    label: "Migration",
+  },
+  {
+    id: "what-you-get",
+    label: "What will feel familiar, and what is new",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "reading-experience",
+    label: "A quiet reader view, on the web and offline",
+  },
+  {
+    id: "search-and-archiving",
+    label: "Search the article text, and keep a copy",
+  },
+  {
+    id: "cloud-and-ownership",
+    label: "Your reading list stays yours",
+  }
+];
+
+const faqs = [
+  {
+    question: "Can I still import my Pocket list into Karakeep?",
+    answer: "Yes, if you downloaded your Pocket export before November 12, 2025. Unzip it and upload the CSV under Settings → Import / export → Pocket (.csv).",
+  },
+  {
+    question: "Does Karakeep keep my Pocket tags and save dates?",
+    answer: "Yes. The importer keeps URLs, titles, tags, archive status, and save dates.",
+  },
+  {
+    question: "Do my Pocket highlights and saved articles transfer?",
+    answer: "No. Pocket's export CSV only includes links and tags, so highlights and Pocket's saved copies don't transfer.",
+  },
+  {
+    question: "Do I need a server to use Karakeep?",
+    answer: "No. Karakeep Cloud is hosted for you, at $4/month or $40/year after a Free plan that holds 10 bookmarks. Self-hosting with Docker is free.",
+  }
+];
+---
+
+<ComparePage
+  slug="pocket"
+  title={"Karakeep vs. Pocket: Pocket Alternative & CSV Importer"}
+  description="Mozilla shut Pocket down in 2025. If you kept your export, here is how to import it into Karakeep, what transfers, and how the reading experience compares."
+  subtitle="Pocket is gone. If you kept your export, here is how to bring it into Karakeep and what reading there is like."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Pocket started in 2007 as Read It Later, and it was one of the first apps
+      to make saving an article for later a habit. Mozilla announced its
+      shutdown on May 22, 2025, turned the apps off on July 8, 2025, and closed
+      exports on November 12, 2025.
+    </p>
+    <p>
+      If you downloaded your Pocket export before that date, Karakeep can import
+      your links, titles, tags, archive status, and save dates directly from the
+      CSV.
+    </p>
+    <p>
+      Karakeep is built on the same idea: save it now, and read it when you have
+      time, in a quiet reader view that works offline. It then goes further than
+      Pocket did, keeping your articles alongside regular bookmarks, notes,
+      images, and PDFs, with search across the text of all of them.
+    </p>
+  </Fragment>
+
+  <MigrationSection
+    title="How to import your Pocket export into Karakeep"
+    intro="Karakeep reads the CSV files inside the export Pocket gave you."
+    formatLabel="Pocket CSV importer"
+    steps={[
+      "Unzip the Pocket export you downloaded to get its CSV file or files.",
+      "In Karakeep, open Settings → Import / export and select Pocket (.csv).",
+      "Upload the CSV. Karakeep adds the links to a list for the import and starts fetching each page.",
+    ]}
+    preserves="URLs, titles, tags, archive status, and the dates you saved each link. Highlights and Pocket's saved copies don't transfer."
+    note="Pocket closed exports on November 12, 2025. You need an export downloaded before that date."
+  />
+
+  <ReplacementHighlights
+    heading="What will feel familiar, and what is new"
+    keptTitle="Familiar from Pocket"
+    keptPoints={[
+      "A reader view that remembers your place",
+      "Offline reading on iOS and Android",
+      "Highlights, with no cap",
+      "Full-text search and saved copies, which Pocket kept for Premium",
+      "Saving from a browser extension or the share sheet",
+      "Tags and an archive",
+    ]}
+    addedTitle="New in Karakeep"
+    addedPoints={[
+      "Notes, images, and PDFs next to your articles",
+      "AI tagging and summaries",
+      "RSS feeds, and rules that file new saves",
+      "Lists you can nest or share",
+      "JSON and HTML export, plus scheduled backups",
+      "An open-source app you can host yourself",
+    ]}
+  />
+
+  <Sources
+    items={[
+      {
+        label: "Mozilla: Pocket's shutdown",
+        href: "https://support.mozilla.org/en-US/kb/future-of-pocket",
+      },
+      {
+        label: "Mozilla: exporting your Pocket list",
+        href: "https://support.mozilla.org/en-US/kb/exporting-your-pocket-list",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "Why Karakeep suits former Pocket users",
+      points: [
+        "It imports the Pocket CSV directly, with tags, archive status, and save dates.",
+        "The reading basics are covered: reader view, highlights, and offline reading on mobile.",
+        "It also holds the notes, screenshots, and PDFs Pocket had no place for.",
+      ]
+    }}
+    competitor={{
+      title: "What to know before you switch",
+      points: [
+        "You need an export downloaded before November 12, 2025. Pocket's servers are closed, so a library that wasn't exported can't be recovered.",
+        "Pocket highlights and archived copies don't transfer.",
+        "Karakeep doesn't include text-to-speech.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="What reading in Karakeep is like">
+    <DeepDive id="reading-experience" title="A quiet reader view, on the web and offline">
+      <p>
+        Most people used Pocket for one thing: a calm place to catch up on long
+        reads, with no ads or popups, that also worked on a plane.
+      </p>
+
+      <p>
+        Karakeep's reader view does the same job. It remembers how far you got,
+        lets you highlight in several colours, and works offline in the iOS and
+        Android apps.
+      </p>
+
+      <Media
+        src="/screenshots/reader-view.webp"
+        alt="Karakeep reader view showing a saved article with reading progress bar and highlighted passage"
+        caption="The reader view remembers where you left off and keeps your highlights."
+        width={1950}
+        height={1422}
+      />
+    </DeepDive>
+
+    <DeepDive id="search-and-archiving" title="Search the article text, and keep a copy">
+      <p>
+        In Pocket, full-text search and the Permanent Library were Premium
+        features, and the saved copies went away with the service.
+      </p>
+
+      <p>
+        Karakeep searches the full text of everything you save as you type. It
+        can also keep a full-page archive and a screenshot of each article, so a
+        page that later disappears is still readable.
+      </p>
+
+      <Media
+        src="/demos/fts-search.gif"
+        alt="Screen recording of Karakeep instant full-text search matching words inside saved article bodies"
+        caption="Search matches words inside the article, not just titles."
+        width={1020}
+        height={646}
+      />
+    </DeepDive>
+
+    <DeepDive id="cloud-and-ownership" title="Your reading list stays yours">
+      <p>
+        Pocket's closure showed the risk of keeping years of reading in a closed
+        service.
+      </p>
+
+      <p>
+        With Karakeep Cloud you get a hosted app that works right away, backed
+        by an open-source codebase. You can export your library as JSON or HTML
+        at any time, schedule backups, or run the same app on your own server.
+      </p>
+    </DeepDive>
+  </DeepDives>
+</ComparePage>

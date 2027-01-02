@@ -1,0 +1,65 @@
+---
+interface Row {
+  feature: string;
+  karakeep: string;
+  competitor: string;
+}
+
+interface Props {
+  competitorColumn: string;
+  rows: Row[];
+}
+
+const { competitorColumn, rows } = Astro.props;
+---
+
+<div class="mt-7 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+  <table class="block w-full border-collapse text-left md:table">
+    <thead class="sr-only md:not-sr-only md:table-header-group">
+      <tr class="border-b border-neutral-200 bg-neutral-50">
+        <th
+          scope="col"
+          class="w-[24%] px-4 py-3 text-xs font-bold uppercase tracking-[0.1em] text-neutral-500"
+        >
+          Capability
+        </th>
+        <th
+          scope="col"
+          class="w-[42%] bg-yellow-50/70 px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-neutral-900"
+        >
+          Karakeep
+        </th>
+        <th
+          scope="col"
+          class="w-[34%] px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-neutral-700"
+        >
+          {competitorColumn}
+        </th>
+      </tr>
+    </thead>
+    <tbody class="block divide-y divide-neutral-200 md:table-row-group">
+      {rows.map((row) => (
+        <tr class="block p-3.5 md:table-row md:p-0">
+          <th
+            scope="row"
+            class="block pb-2 text-sm font-semibold text-neutral-900 md:table-cell md:w-[24%] md:px-4 md:py-3 md:align-top"
+          >
+            {row.feature}
+          </th>
+          <td class="block rounded-lg bg-yellow-50/60 p-3 text-sm leading-relaxed text-neutral-800 md:table-cell md:w-[42%] md:rounded-none md:bg-yellow-50/35 md:px-4 md:py-3 md:align-top">
+            <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-600 md:hidden">
+              Karakeep
+            </span>
+            {row.karakeep}
+          </td>
+          <td class="mt-2 block rounded-lg bg-neutral-50 p-3 text-sm leading-relaxed text-neutral-700 md:mt-0 md:table-cell md:w-[34%] md:rounded-none md:bg-white md:px-4 md:py-3 md:align-top">
+            <span class="mb-0.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 md:hidden">
+              {competitorColumn}
+            </span>
+            {row.competitor}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

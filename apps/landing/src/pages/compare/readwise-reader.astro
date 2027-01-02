@@ -1,0 +1,343 @@
+---
+import ComparePage from "../../components/compare/ComparePage.astro";
+import ComparisonTable from "../../components/compare/ComparisonTable.astro";
+import DeepDive from "../../components/compare/DeepDive.astro";
+import DeepDives from "../../components/compare/DeepDives.astro";
+import Examples from "../../components/compare/Examples.astro";
+import FitCards from "../../components/compare/FitCards.astro";
+import Media from "../../components/compare/Media.astro";
+import MigrationSection from "../../components/compare/MigrationSection.astro";
+import MiniTable from "../../components/compare/MiniTable.astro";
+import Sources from "../../components/compare/Sources.astro";
+
+const highlights = [
+  {
+    title: "More than a reading queue",
+    description: "Links, notes, screenshots, and PDFs in one library, including things you never plan to read in full.",
+    href: "#mixed-library",
+  },
+  {
+    title: "Full-page archives and rules",
+    description: "Keep a copy of the page as it looked, and let rules file new saves.",
+    href: "#archiving-and-automation",
+  },
+  {
+    title: "$4 a month",
+    description: "One plan, against $7.99/month billed yearly for Reader only.",
+    href: "#pricing-and-value",
+  }
+];
+
+const toc = [
+  {
+    id: "at-a-glance",
+    label: "At a glance",
+  },
+  {
+    id: "which-fits-best",
+    label: "Which tool fits best",
+  },
+  {
+    id: "mixed-library",
+    label: "A library, with a reader inside it",
+  },
+  {
+    id: "archiving-and-automation",
+    label: "A copy of the whole page, filed by rules",
+  },
+  {
+    id: "pricing-and-value",
+    label: "Pricing",
+  },
+  {
+    id: "migration-heading",
+    label: "Migration",
+  }
+];
+
+const table = [
+  {
+    feature: "Cloud pricing",
+    karakeep: "Pro is $4/month or $40/year for 50,000 bookmarks and 50GB. The Free plan holds 10 bookmarks.",
+    competitor: "30-day trial, then Reader only at $7.99/month billed yearly ($8.99 monthly) or Full Readwise at $9.99/month billed yearly ($12.99 monthly).",
+  },
+  {
+    feature: "What you can save",
+    karakeep: "Links, articles, standalone notes, images, PDFs, and RSS feeds.",
+    competitor: "Articles, newsletters sent to a Reader address, RSS feeds, PDFs, EPUBs, and YouTube videos with transcripts.",
+  },
+  {
+    feature: "AI & search",
+    karakeep: "AI tagging and summaries, full-text and semantic search, and OCR for images.",
+    competitor: "Ghostreader AI for summaries, questions about a document, translation, custom prompts, and auto-tagging. Full-text search across your library.",
+  },
+  {
+    feature: "Archiving",
+    karakeep: "Full-page archives, screenshots, a broken-link list, and capture of logged-in pages from the extension.",
+    competitor: "Saves a parsed copy of the article for reading.",
+  },
+  {
+    feature: "Organizing",
+    karakeep: "Rules, Smart Lists, nested lists, and lists shared with collaborators.",
+    competitor: "Filtered views, shareable bundles, and a keyboard-driven inbox.",
+  },
+  {
+    feature: "Reading & highlights",
+    karakeep: "Reader view with saved progress, highlights, and offline reading on mobile.",
+    competitor: "Keyboard-first reader with highlights and text-to-speech. Kindle, Kobo, and Apple Books highlight sync and Daily Review come with Full Readwise.",
+  },
+  {
+    feature: "AI agents & API",
+    karakeep: "MCP server, CLI, webhooks, REST API, and TypeScript SDK.",
+    competitor: "MCP server, CLI, webhooks, REST API, and a ChatGPT app.",
+  },
+  {
+    feature: "Platforms",
+    karakeep: "Web, iOS, Android, and Chrome, Firefox, and macOS Safari extensions. No desktop app.",
+    competitor: "Web, macOS and Windows desktop apps, iOS, Android, and Chrome, Firefox, and Safari extensions.",
+  },
+  {
+    feature: "Export",
+    karakeep: "JSON or HTML export, scheduled backups, and a community Obsidian plugin.",
+    competitor: "CSV, OPML, and full-file export. Highlight sync to Obsidian, Notion, Roam, and Logseq comes with Full Readwise.",
+  },
+  {
+    feature: "Open source & self-hosting",
+    karakeep: "AGPL-3.0. Self-host for free with Docker, with optional local AI through Ollama.",
+    competitor: "Proprietary. No self-hosting.",
+  }
+];
+
+const faqs = [
+  {
+    question: "How does Karakeep Cloud pricing compare to Readwise Reader?",
+    answer: "Karakeep Cloud Pro is $4/month or $40/year. Reader only is $7.99/month billed yearly, or $8.99 monthly, and Full Readwise is $9.99/month billed yearly, or $12.99 monthly. Self-hosting Karakeep is free.",
+  },
+  {
+    question: "Does Karakeep support EPUBs and email newsletters like Readwise Reader?",
+    answer: "No. Karakeep saves links, articles, notes, images, PDFs, and RSS feeds. It has no EPUB reader and no address to send newsletters to. Reader is the better choice if those are central to how you read.",
+  },
+  {
+    question: "Do my Readwise highlights and notes transfer?",
+    answer: "No. The import covers saved documents that have a URL, with their titles, tags, archive status, and save dates.",
+  },
+  {
+    question: "Can I import my Readwise Reader library into Karakeep?",
+    answer: "Yes. Export your library as CSV from Reader, then upload it in Karakeep under Settings → Import / export → Readwise Reader (.csv).",
+  }
+];
+---
+
+<ComparePage
+  slug="readwise-reader"
+  title="Karakeep vs. Readwise Reader: Readwise Reader Alternative"
+  description="Readwise Reader is a reading app. Karakeep is a bookmark manager with a reader inside. Compare what each saves, pricing, archiving, and how to import your library."
+  subtitle="Readwise Reader is built for reading. Karakeep is built for keeping everything you save. Here is how to tell which one you need."
+  highlights={highlights}
+  toc={toc}
+  faqs={faqs}
+>
+  <Fragment slot="intro">
+    <p>
+      Readwise Reader is a reading app first. It takes in newsletters, EPUBs,
+      and YouTube transcripts, reads articles aloud, and answers questions about
+      a document with its built-in AI. With Full Readwise, your highlights also
+      feed a daily spaced-repetition review. If that is how you read, it is hard
+      to beat.
+    </p>
+    <p>
+      Karakeep is a bookmark manager with a reader inside it. It keeps links,
+      notes, screenshots, and PDFs in one library, saves a copy of the full
+      page, and files new saves with rules. It costs $4/month, and it is open
+      source.
+    </p>
+    <p>
+      Pick Reader for a reading inbox. Pick Karakeep for a library you search
+      more often than you read end to end.
+    </p>
+  </Fragment>
+
+  <ComparisonTable competitor="Readwise Reader" rows={table} />
+
+  <Sources
+    items={[
+      {
+        label: "Readwise pricing",
+        href: "https://readwise.io/pricing",
+      },
+      {
+        label: "Reader: adding content",
+        href: "https://docs.readwise.io/reader/docs/faqs/adding-new-content",
+      },
+      {
+        label: "Reader: exporting",
+        href: "https://docs.readwise.io/reader/docs/faqs/exporting",
+      }
+    ]}
+  />
+
+  <FitCards
+    karakeep={{
+      title: "When Karakeep fits better",
+      points: [
+        "You save tools, references, notes, and screenshots as much as articles.",
+        "You want a copy of the page as it looked, not only its text.",
+        "You want rules to file new saves, or lists you can share and edit with others.",
+        "You would rather pay $4/month, or self-host for free.",
+      ]
+    }}
+    competitor={{
+      title: "When Readwise Reader fits better",
+      points: [
+        "You read newsletters, EPUBs, and long PDFs in one keyboard-driven inbox.",
+        "You want Kindle, Kobo, or Apple Books highlights in a daily review.",
+        "You need highlights to sync to Obsidian, Notion, Roam, or Logseq automatically.",
+        "You listen to articles, or ask questions about a document as you read.",
+      ]
+    }}
+  />
+
+  <DeepDives heading="Where Karakeep differs from Readwise Reader">
+    <DeepDive id="mixed-library" title="A library, with a reader inside it">
+      <p>
+        Reader treats everything as a document to read, highlight, and archive.
+        That suits essays and books. It suits a tool you want to remember, a
+        recipe, or a screenshot of a receipt less well.
+      </p>
+
+      <p>
+        Karakeep starts from the library. Saves show up as a grid of cards, a
+        note can stand on its own, and text inside images is searchable. When a
+        save is an article, it opens in a reader view with highlights and your
+        place remembered.
+      </p>
+
+      <Media
+        src="/demos/library-dashboard.webp"
+        alt="Karakeep dashboard showing illustrated bookmarks, tags, nested lists, Smart Lists, and quick-save note composer"
+        caption="Articles, tools, notes, images, and PDFs in one library."
+        width={1200}
+        height={760}
+      />
+    </DeepDive>
+
+    <DeepDive id="archiving-and-automation" title="A copy of the whole page, filed by rules">
+      <p>
+        Reader saves a parsed copy of an article, which is what you want for
+        reading. Karakeep can also keep the page as it looked, as a full-page
+        archive and a screenshot, and the browser extension can capture pages
+        behind a login.
+      </p>
+
+      <p>
+        Rules then do the filing. A rule runs when a bookmark arrives and can
+        tag it, add it to a list, or archive it. Lists can be shared with other
+        people, who can add to them too.
+      </p>
+
+      <Examples
+        rule={{
+          title: "Collect research papers",
+          subtitle: "Papers and benchmarks get filed and archived on save.",
+          trigger: "A bookmark is added",
+          conditions: [
+            {
+              icon: "link",
+              label: "URL contains",
+              value: "arxiv.org",
+            },
+            {
+              combinator: "OR",
+              icon: "title",
+              label: "Title contains",
+              value: "benchmark",
+            }
+          ],
+          actions: [
+            {
+              icon: "tag",
+              label: "Add tag",
+              value: "papers",
+            },
+            {
+              icon: "list",
+              label: "Add to list",
+              value: "Reading Queue",
+            },
+            {
+              icon: "archive",
+              label: "Download full-page archive",
+            }
+          ],
+        }}
+        queries={{
+          title: "Example Smart Lists",
+          items: [
+            {
+              query: "is:link -is:archived age:<14d",
+              description: "Unarchived links from the last two weeks",
+            },
+            {
+              query: "has:highlights #postgres",
+              description: "Highlighted saves tagged #postgres",
+            },
+            {
+              query: "is:text or is:media",
+              description: "Notes, screenshots, and PDFs",
+            },
+            {
+              query: "is:broken",
+              description: "Links that failed to load",
+            }
+          ],
+        }}
+      />
+    </DeepDive>
+
+    <DeepDive id="pricing-and-value" title="Pricing">
+      <p>
+        Karakeep Cloud Pro is one plan at $4/month or $40/year. Reader only is
+        $7.99/month billed yearly, and Full Readwise, which adds highlight sync
+        and Daily Review, is $9.99.
+      </p>
+
+      <p>
+        The higher price buys reading features Karakeep doesn't have. Whether it
+        is worth it comes down to whether you would use them.
+      </p>
+
+      <MiniTable
+        competitorColumn="Readwise Reader"
+        rows={[
+          {
+            feature: "Monthly billing",
+            karakeep: "$4/month",
+            competitor: "$8.99 (Reader only) or $12.99 (Full Readwise)",
+          },
+          {
+            feature: "Annual billing",
+            karakeep: "$40/year",
+            competitor: "$7.99/month (Reader only) or $9.99/month (Full Readwise), billed yearly",
+          },
+          {
+            feature: "Free option",
+            karakeep: "Free plan that holds 10 bookmarks, or free self-hosting",
+            competitor: "30-day trial",
+          }
+        ]}
+      />
+    </DeepDive>
+  </DeepDives>
+
+  <MigrationSection
+    title="How to move from Readwise Reader to Karakeep"
+    intro="Karakeep imports the CSV that Reader exports, which covers your saved documents."
+    formatLabel="Readwise Reader CSV importer"
+    steps={[
+      "In Reader, open your Account profile, and under Export account data choose Export Library as CSV. You can also run Generate CSV export from the command palette.",
+      "In Karakeep, open Settings → Import / export and choose Readwise Reader (.csv).",
+      "Upload the CSV. Karakeep adds the documents to a list for the import and starts fetching each page.",
+    ]}
+    preserves="URLs, titles, document tags, archive status, and save dates, for documents that have a URL. Feed items, documents without a URL, notes, and highlights don't transfer."
+  />
+</ComparePage>

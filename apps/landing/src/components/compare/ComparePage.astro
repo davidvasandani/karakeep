@@ -1,0 +1,336 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ExternalLink,
+} from "lucide-react";
+
+import type { CompetitorSlug } from "../../compare-data";
+import { COMPARISONS, COMPARE_UPDATED } from "../../compare-data";
+import {
+  BASE_URL,
+  CLOUD_SIGNUP_LINK,
+  DOCS_LINK,
+  GITHUB_LINK,
+} from "../../constants";
+import Layout from "../../layouts/Layout.astro";
+
+interface Props {
+  slug: CompetitorSlug;
+  title: string;
+  description: string;
+  subtitle: string;
+  highlights: { title: string; description: string; href: string }[];
+  /** Sections of the page body, in order. The FAQ entry is added here. */
+  toc: { id: string; label: string }[];
+  faqs: { question: string; answer: string }[];
+}
+
+const { slug, title, description, subtitle, highlights, toc, faqs } =
+  Astro.props;
+
+const comparison = COMPARISONS.find((item) => item.slug === slug);
+if (!comparison) {
+  throw new Error(`Unknown comparison: ${slug}`);
+}
+const heading = `Karakeep vs. ${comparison.name}`;
+const otherComparisons = COMPARISONS.filter((item) => item.slug !== slug);
+const tocItems = [...toc, { id: "faq-heading", label: "FAQ" }];
+
+const pageUrl = `${BASE_URL}/compare/${slug}/`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Compare",
+        item: `${BASE_URL}/compare/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: heading,
+        item: pageUrl,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+>
+  <Fragment slot="head">
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </Fragment>
+
+  <main class="relative overflow-x-clip bg-white px-4 pb-20 pt-10 sm:pt-14">
+    <div
+      class="pointer-events-none absolute -top-56 left-1/2 h-[480px] w-[960px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(250,204,21,0.09),rgba(250,204,21,0.03),transparent)]"
+    >
+    </div>
+
+    <div
+      class="relative mx-auto max-w-[1160px] xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:items-start xl:gap-12"
+    >
+      <article class="min-w-0">
+        {/* Breadcrumb / back link */}
+        <nav aria-label="Breadcrumb">
+          <a
+            href="/compare/"
+            class="inline-flex items-center gap-1.5 text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >
+            <ArrowLeft className="size-4" />
+            All comparisons
+          </a>
+        </nav>
+
+        {/* Hero header */}
+        <header class="mt-8">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
+              COMPARISON
+            </span>
+            {
+              comparison.statusBadge && (
+                <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900">
+                  {comparison.statusBadge}
+                </span>
+              )
+            }
+            <span class="text-xs text-neutral-400">·</span>
+            <span class="text-xs text-neutral-500">
+              Updated <time datetime={COMPARE_UPDATED}>{COMPARE_UPDATED}</time>
+            </span>
+          </div>
+
+          <h1
+            class="font-display mt-3 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-neutral-900 sm:text-[52px]"
+          >
+            {heading}
+          </h1>
+          <p class="mt-4 max-w-2xl text-lg leading-[1.6] text-neutral-600">
+            {subtitle}
+          </p>
+
+          {/* Restate-style hero highlight cards with jump links */}
+          <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {
+              highlights.map((card) => (
+                <a
+                  href={card.href}
+                  class="group flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50/70 p-5 transition-all hover:border-neutral-900/30 hover:bg-white hover:shadow-[0_12px_32px_-16px_rgba(15,23,42,0.12)]"
+                >
+                  <div>
+                    <p class="font-display text-base font-bold leading-snug tracking-tight text-neutral-900">
+                      {card.title}
+                    </p>
+                    <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+                      {card.description}
+                    </p>
+                  </div>
+                  <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-neutral-900">
+                    Learn more
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+
+          {/* Intro paragraphs + Cloud-first CTAs */}
+          <div class="mt-9 space-y-4 [&>p]:text-[16px] [&>p]:leading-[1.7] [&>p]:text-neutral-700">
+            <slot name="intro" />
+
+            <div class="flex flex-wrap items-center gap-3 pt-4">
+              <a
+                href={CLOUD_SIGNUP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex h-11 items-center justify-center rounded-lg bg-neutral-900 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+              >
+                Try Karakeep Cloud
+              </a>
+              <a
+                href="/pricing/"
+                class="inline-flex h-11 items-center justify-center rounded-lg border border-neutral-300 bg-white px-5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
+              >
+                See pricing
+              </a>
+              <a
+                href={`${DOCS_LINK}/installation/docker`}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-center gap-1 px-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+              >
+                Or self-host with Docker
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <slot />
+
+        {/* FAQ section */}
+        <section aria-labelledby="faq-heading" class="mt-16">
+          <h2
+            id="faq-heading"
+            class="font-display scroll-mt-24 text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl"
+          >
+            Frequently asked questions
+          </h2>
+          <div class="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
+            {
+              faqs.map((faq) => (
+                <div>
+                  <h3 class="text-base font-semibold text-neutral-900">
+                    {faq.question}
+                  </h3>
+                  <p class="mt-2 text-[14.5px] leading-[1.65] text-neutral-600">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        {/* Closing CTA */}
+        <section class="mt-16">
+          <div
+            class="flex flex-col gap-8 rounded-3xl bg-[#171717] px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between"
+          >
+            <div class="max-w-lg">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#fde047]">
+                TRY KARAKEEP CLOUD
+              </span>
+              <h2
+                class="font-display mt-3 text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl"
+              >
+                Start bookmarking everything
+              </h2>
+              <p class="mt-3 text-[15px] leading-relaxed text-[#a3a3a3]">
+                Use Karakeep Cloud ($4/month or $40/year with 50,000 bookmarks,
+                50GB storage, and AI included), or self-host with Docker
+                whenever you want.
+              </p>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <a
+                href={CLOUD_SIGNUP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-lg bg-white px-6 text-base font-medium text-neutral-900 transition-colors hover:bg-neutral-100"
+              >
+                Try Karakeep Cloud
+              </a>
+              <a
+                href="/pricing/"
+                class="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-lg border border-neutral-700 bg-transparent px-6 text-base font-medium text-white transition-colors hover:bg-neutral-800"
+              >
+                See pricing
+              </a>
+              <a
+                href={GITHUB_LINK}
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-neutral-700 bg-transparent px-5 text-base font-medium text-neutral-300 transition-colors hover:bg-neutral-800 hover:text-white"
+              >
+                <ExternalLink className="size-4" />
+                GitHub
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Other comparisons */}
+        <nav
+          aria-label="Other comparisons"
+          class="mt-16 border-t border-neutral-200 pt-10"
+        >
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="font-display text-xl font-bold tracking-tight text-neutral-900">
+              Other comparisons
+            </h2>
+            <a
+              href="/compare/"
+              class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-neutral-600 hover:text-neutral-900"
+            >
+              All comparisons
+              <ArrowRight className="size-4" />
+            </a>
+          </div>
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              otherComparisons.map((item) => (
+                <a
+                  href={`/compare/${item.slug}/`}
+                  class="group flex min-h-[60px] items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3 transition-colors hover:border-neutral-900/30"
+                >
+                  <div class="min-w-0">
+                    <span class="block truncate text-sm font-semibold text-neutral-900">
+                      Karakeep vs. {item.name}
+                    </span>
+                    {item.statusBadge && (
+                      <span class="mt-0.5 block text-xs text-amber-800">
+                        {item.statusBadge}
+                      </span>
+                    )}
+                  </div>
+                  <ArrowRight className="ml-2 size-4 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900" />
+                </a>
+              ))
+            }
+          </div>
+        </nav>
+      </article>
+
+      {/* Desktop sticky "On this page" rail */}
+      <aside
+        aria-label="On this page"
+        class="sticky top-24 hidden border-l border-neutral-200 pl-5 xl:block"
+      >
+        <p class="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">
+          On this page
+        </p>
+        <ul class="mt-3 space-y-2.5 text-[13px] leading-snug">
+          {
+            tocItems.map((item) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="block text-neutral-600 transition-colors hover:text-neutral-900"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </main>
+</Layout>
