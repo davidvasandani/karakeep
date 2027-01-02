@@ -72,7 +72,8 @@ const pillars = [
     </div>
 
     <div class="relative mx-auto max-w-[1120px]">
-      <header class="mx-auto max-w-2xl text-center">
+      {/* Not a <header>: the markdown version served to AI agents drops those. */}
+      <div class="mx-auto max-w-2xl text-center">
         <span class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
           COMPARE
         </span>
@@ -82,16 +83,16 @@ const pillars = [
           How Karakeep{" "}
           <span
             class="bg-[linear-gradient(transparent_58%,#fde047_58%,#fde047_92%,transparent_92%)] [box-decoration-break:clone]"
-          >
-            compares
-          </span>
+            >compares</span
+          >{" "}
+          to other bookmark managers
         </h1>
         <p class="mt-5 text-lg leading-[1.6] text-neutral-600">
           How Karakeep compares with the tools people most often move from:
           what each one does better, what it costs, and how to bring your
           library over.
         </p>
-      </header>
+      </div>
 
       {/* Comparison cards grid */}
       <section aria-label="Head-to-head comparisons" class="mt-14">

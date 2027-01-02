@@ -25,7 +25,7 @@ export const COMPARE_UPDATED = "2027-01-02";
 export const COMPARE_HUB_META = {
   title: "Compare Karakeep: Bookmark Manager Alternatives",
   description:
-    "How Karakeep compares with browser bookmarks, Raindrop.io, Pocket, Omnivore, Readwise Reader, mymind, and Instapaper: what each does better, pricing, and how to import your library.",
+    "Compare Karakeep with browser bookmarks, Raindrop.io, Pocket, Omnivore, Readwise Reader, mymind, and Instapaper on features, pricing, and importing.",
 } as const;
 
 export const COMPARISONS: readonly Comparison[] = [

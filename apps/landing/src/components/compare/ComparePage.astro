@@ -107,8 +107,9 @@ const jsonLd = [
           </a>
         </nav>
 
-        {/* Hero header */}
-        <header class="mt-8">
+        {/* Hero. Not a <header>: the markdown version served to AI agents drops
+            those. */}
+        <div class="mt-8">
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
               COMPARISON
@@ -190,7 +191,7 @@ const jsonLd = [
               </a>
             </div>
           </div>
-        </header>
+        </div>
 
         <slot />
 

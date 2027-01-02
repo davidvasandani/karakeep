@@ -129,11 +129,15 @@ const faqs = [
     answer: "Yes. Export your library as HTML from Settings → Backups in Raindrop, then upload it in Karakeep under Settings → Import / export → Browser bookmarks (HTML). Tags and collections come across.",
   }
 ];
+
+// Leave out the ".io": some browsers show the site's domain in the tab instead
+// of a title that contains another domain.
+const title = "Karakeep vs. Raindrop: Open-Source Alternative";
 ---
 
 <ComparePage
   slug="raindrop"
-  title="Karakeep vs. Raindrop.io: Raindrop.io Alternative"
+  title={title}
   description="An honest comparison of Karakeep and Raindrop.io: pricing, free plans, automation, search, archiving, self-hosting, and how to import your Raindrop bookmarks."
   subtitle="Two bookmark managers with a lot in common. The difference is what happens after you save."
   highlights={highlights}
