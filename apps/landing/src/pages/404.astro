@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Page not found"
+  description="This page doesn't exist or has moved."
+  noindex
+>
+  <main class="px-4 py-24 sm:py-32">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
+        404
+      </span>
+      <h1
+        class="font-display mt-4 text-balance text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-neutral-900 sm:text-[52px]"
+      >
+        Page not found
+      </h1>
+      <p class="mt-5 text-lg leading-[1.6] text-neutral-600">
+        This page doesn't exist or has moved.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex h-11 items-center justify-center rounded-lg bg-neutral-900 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+      >
+        Go to the homepage
+      </a>
+    </div>
+  </main>
+</Layout>
